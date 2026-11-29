@@ -1,4 +1,4 @@
-[index (3).html](https://github.com/user-attachments/files/35583226/index.3.html)
+[index (4).html](https://github.com/user-attachments/files/35583868/index.4.html)
 <!DOCTYPE html>
 <html lang="el">
 <head>
@@ -20,7 +20,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Manrope,s
 h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.2;margin:0 0 .5em}
 h2{font-size:clamp(1.6rem,4vw,2.3rem)}
 a{color:var(--sea)}
-section{padding:72px clamp(20px,5vw,80px);max-width:1500px;margin:auto}
+section{padding:72px clamp(20px,6vw,120px);max-width:none;margin:0}
 .btn{display:inline-block;background:var(--sea);color:#fff;border:0;padding:13px 24px;border-radius:99px;font:700 1rem Manrope,sans-serif;text-decoration:none;cursor:pointer}
 .btn:hover{background:var(--sea2)}.btn.ghost{background:transparent;border:2px solid currentColor;color:inherit}
 :focus-visible{outline:3px solid var(--sea);outline-offset:2px}
@@ -29,7 +29,7 @@ header b{font-family:Literata,serif;font-size:1.1rem}
 header nav{display:flex;gap:18px;align-items:center}
 header nav a{color:#fff;text-decoration:none;font-size:.92rem;opacity:.9}
 @media(max-width:760px){header nav a:not(.btn){display:none}}
-.hero{display:flex;flex-direction:row-reverse;align-items:center;gap:40px;padding:72px clamp(20px,5vw,80px);color:var(--ink)}
+.hero{display:flex;flex-direction:row-reverse;align-items:center;gap:40px;padding:72px clamp(20px,6vw,120px);color:var(--ink)}
 .hero svg{flex:0 0 44%;max-width:44%;height:auto;aspect-ratio:6/5;border-radius:var(--r);background:linear-gradient(#f2c78b 0%,#9fc6d0 38%,#cfe3e0 55%)}
 .hero .in{flex:1}
 .hero h1{font-size:clamp(2.4rem,8vw,5rem);margin-bottom:.2em}
@@ -58,9 +58,10 @@ header nav a{color:#fff;text-decoration:none;font-size:.92rem;opacity:.9}
 .dg button{border:0;background:var(--mist);color:var(--ink);border-radius:8px;aspect-ratio:1;font:600 .85rem Manrope;cursor:pointer}
 .dg button:disabled{background:transparent;color:#9aa;text-decoration:line-through;cursor:not-allowed;opacity:.55}
 .dg button.sel{background:#8fb9bf;color:#1d3a3f}.dg button.rng{background:#e6efc9}
-header{padding-left:clamp(20px,5vw,80px);padding-right:clamp(20px,5vw,80px)}footer{padding-left:20px;padding-right:20px}
+header{padding-left:clamp(20px,6vw,120px);padding-right:clamp(20px,6vw,120px)}footer{padding-left:20px;padding-right:20px}
 @media(min-width:1100px){body{font-size:17px}.hero{min-height:78vh}.hero h1{font-size:5.2rem}.hero p{font-size:1.35rem}.gal{gap:16px}.am{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}}
 @media(max-width:600px){section{padding:44px 16px}.hero{padding:32px 16px}header nav{gap:10px}.btn{padding:12px 20px}}
+.gal button{border-radius:20px;box-shadow:0 8px 24px rgba(30,60,55,.14);transition:transform .25s,box-shadow .25s;border:4px solid #fff}.gal button:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(30,60,55,.22)}.hero svg{box-shadow:0 24px 56px rgba(30,60,55,.2)}#lbp{box-shadow:0 20px 60px #0008}
 .dg{user-select:none;-webkit-user-select:none}.dg button{touch-action:none}.dg span{aspect-ratio:1}
 .sum{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
 .sum .row{display:flex;justify-content:space-between;padding:4px 0}.sum .tot{font:700 1.3rem Literata,serif;border-top:1px solid var(--line);margin-top:8px;padding-top:10px}
@@ -93,13 +94,13 @@ footer a{color:#fff}
 </style>
 </head>
 <body>
-<header><b id="hn">Το Σπίτι στο Βουνό</b><nav><a href="#about">Το σπίτι</a><a href="#gallery">Φωτογραφίες</a><a href="#avail">Τιμές</a><a href="#reviews">Κριτικές</a><a href="#location">Τοποθεσία</a><a class="btn" href="#avail">Κράτηση</a></nav></header>
+<header><b id="hn">Το Σπίτι στο Βουνό</b><nav><a href="#about">Το σπίτι</a><a href="#gallery">Φωτογραφίες</a><a href="#avail">Τιμές</a><a href="#reviews">Κριτικές</a><a href="#location">Τοποθεσία</a><a class="btn" data-book href="#avail">Κράτηση</a></nav></header>
 
 <div style="background:var(--card)"><section class="hero" aria-label="Εισαγωγή">
 <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="880" cy="190" r="60" fill="#fff3d6" opacity=".9"/><path d="M0 420 L180 250 L300 340 L470 170 L650 360 L800 260 L1000 380 L1200 290 V700 H0Z" fill="#7fa3a8"/><path d="M0 500 L220 360 L380 450 L560 320 L760 470 L960 380 L1200 480 V700 H0Z" fill="#3f6b63"/><path d="M0 590 L260 470 L520 580 L800 500 L1200 600 V700 H0Z" fill="#1e3b34"/><path d="M0 640 Q300 600 600 640 T1200 630 V700 H0Z" fill="#0f2420"/></svg>
 <div class="in"><h1 id="h1">Το Σπίτι στο Βουνό</h1><p>Ξύπνα με θέα στο βουνό, και πέσε στη θάλασσα σε λίγα λεπτά.</p><a class="btn" href="#avail">Δες διαθεσιμότητα</a></div>
 </section></div>
-<div class="offer">Κλείσε απευθείας από αυτό το site και κέρδισε <b>10% έκπτωση</b>  <a class="btn" href="#avail" style="background:#fff;color:var(--pine);margin:6px 0 0 14px">Άμεση κράτηση −10%</a></div>
+<div class="offer">Κλείσε απευθείας από αυτό το site και κέρδισε <b>10% έκπτωση</b>  <a class="btn" data-book href="#avail" style="background:#fff;color:var(--pine);margin:6px 0 0 14px">Άμεση κράτηση −10%</a></div>
 
 <section id="about" class="about">
 <div><h2>Ένα ήσυχο σπίτι ανάμεσα σε βουνό και θάλασσα</h2>
@@ -136,7 +137,7 @@ footer a{color:#fff}
 <label>Email<input name="email" type="email" required autocomplete="email"></label>
 <label>Τηλέφωνο<input name="phone" type="tel" autocomplete="tel"></label>
 <label>Εθνικότητα<input name="nationality" autocomplete="off"></label>
-<label>Γλώσσα προτίμησης<select name="language"><option>Ελληνικά</option><option>English</option><option>Deutsch</option><option>Français</option><option>Italiano</option><option>Русский</option><option>Άλλη</option></select></label>
+<label>Γλώσσα προτίμησης<select name="language"><option>Ελληνικά</option><option selected>English</option><option>Deutsch</option><option>Français</option><option>Italiano</option><option>Русский</option><option>Άλλη</option></select></label>
 <label>Αριθμός ενηλίκων<select name="adults" id="gs"></select></label>
 <label>Αριθμός παιδιών<select name="children" id="kn"></select></label>
 <div class="full" id="kids" hidden><div id="ka" style="display:flex;flex-wrap:wrap;gap:12px"></div></div>
@@ -150,7 +151,7 @@ footer a{color:#fff}
 <div id="msg" class="full" role="status"></div>
 </form></section>
 
-<section><div class="terms"><h3>Όροι κράτησης</h3><p><b>Κράτηση απευθείας από το site = 10% έκπτωση.</b> Για να επιβεβαιωθεί η κράτηση απαιτείται πλήρης προπληρωμή του ποσού. Μετά την πληρωμή θα λάβεις email με τον κωδικό κράτησης, τα στοιχεία επικοινωνίας, τις οδηγίες check-in / check-out και τον κωδικό Wi-Fi.</p><p>Πολιτική ακύρωσης: [ΣΥΜΠΛΗΡΩΣΕ]</p></div></section>
+<section><div class="terms"><h3>Όροι κράτησης</h3><p><b>Κράτηση απευθείας από το site = 10% έκπτωση.</b> Για να επιβεβαιωθεί η κράτηση απαιτείται πλήρης προπληρωμή του ποσού. Αφού στείλεις το αίτημα κράτησης θα λάβεις ένα email που θα περιλαμβάνει τα στοιχεία κράτησης, τα στοιχεία επικοινωνίας του καταλύματος και τους τραπεζικούς λογαριασμούς για την κατάθεση των χρημάτων. Μόλις επιβεβαιωθεί η καταβολή των χρημάτων τραπεζικά θα λάβεις ένα email με τον κωδικό επιβεβαίωσης κράτησης, καθώς και σημαντικές πληροφορίες που αφορούν ώρες check-in, check-out, το στίγμα του καταλύματος, κωδικό wifi και λοιπές πληροφορίες.</p><p>Πολιτική ακύρωσης: Δωρεάν ακύρωση έως και 15 βράδια πριν από την κράτησή σας.</p></div></section>
 
 <footer><p><b id="fn">Το Σπίτι στο Βουνό</b><br><a href="mailto:skliroslefteris3@gmail.com">skliroslefteris3@gmail.com</a> · <a href="tel:+306900000000">6900000000</a></p><p>© <span id="yr"></span> Όλα τα δικαιώματα διατηρούνται.</p></footer>
 <div class="fab" id="fab"></div>
@@ -205,6 +206,7 @@ $("#fab").innerHTML=[CT[3],CT[1],CT[0]].map(ico).join("");
 function formText(){const f=$("#f"),v=n=>((f.elements[n]&&f.elements[n].value)||"").trim(),ag=[...document.querySelectorAll("#ka select")].map(s=>s.value).join(", ");return ["Νέα Κράτηση","","Ονοματεπώνυμο: "+v("name"),"Email: "+v("email"),"Τηλέφωνο: "+v("phone"),"Εθνικότητα: "+v("nationality"),"Γλώσσα: "+v("language"),"Άφιξη: "+(v("checkin")||a||""),"Αναχώρηση: "+(v("checkout")||b||""),"Ενήλικες: "+v("adults"),"Παιδιά: "+v("children")+(ag?" (ηλικίες: "+ag+")":""),EST?"Εκτίμηση συνόλου: "+EST:"","","Σχόλιο: "+v("message")].join("\n")}
 function openMail(e){e.preventDefault();const sub=encodeURIComponent("Νέα Κράτηση"),body=encodeURIComponent(formText());if(MOB)location.href="mailto:"+OWNER_EMAIL+"?subject="+sub+"&body="+body;else window.open("https://mail.google.com/mail/?view=cm&to="+OWNER_EMAIL+"&su="+sub+"&body="+body,"_blank","noopener")}
 document.querySelectorAll('a[aria-label="Email"]').forEach(x=>x.onclick=openMail);
+document.querySelectorAll("[data-book]").forEach(x=>x.onclick=e=>{e.preventDefault();const r=$("#avail").getBoundingClientRect(),inCal=r.top<innerHeight*.5&&r.bottom>innerHeight*.3;$(inCal?"#contact":"#avail").scrollIntoView({behavior:"smooth"})});
 $("#bch").innerHTML=BEACHES.map(b=>`<a class="bc" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b[0]+" παραλία")}">${b[0]}<small>${b[1]} χλμ</small></a>`).join("");
 const opts=(a,b)=>Array.from({length:b-a+1},(_,i)=>`<option>${a+i}</option>`).join("");
 function initG(){$("#gs").innerHTML=opts(1,4);$("#gs").value=2;$("#kn").innerHTML=opts(0,2);kidsRender()}
