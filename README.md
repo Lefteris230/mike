@@ -1,6 +1,4 @@
-[Uploading index (1).html…]()
-
-<!DOCTYPE html>
+[index (1).html](https://github.com/user-attachments/files/35583112/index.1.html)<!DOCTYPE html>
 <html lang="el">
 <head>
 <meta charset="utf-8">
@@ -21,7 +19,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Manrope,s
 h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.2;margin:0 0 .5em}
 h2{font-size:clamp(1.6rem,4vw,2.3rem)}
 a{color:var(--sea)}
-section{padding:64px 20px;max-width:1080px;margin:auto}
+section{padding:72px clamp(20px,5vw,80px);max-width:1500px;margin:auto}
 .btn{display:inline-block;background:var(--sea);color:#fff;border:0;padding:13px 24px;border-radius:99px;font:700 1rem Manrope,sans-serif;text-decoration:none;cursor:pointer}
 .btn:hover{background:var(--sea2)}.btn.ghost{background:transparent;border:2px solid currentColor;color:inherit}
 :focus-visible{outline:3px solid var(--sea);outline-offset:2px}
@@ -30,7 +28,7 @@ header b{font-family:Literata,serif;font-size:1.1rem}
 header nav{display:flex;gap:18px;align-items:center}
 header nav a{color:#fff;text-decoration:none;font-size:.92rem;opacity:.9}
 @media(max-width:760px){header nav a:not(.btn){display:none}}
-.hero{display:flex;flex-direction:row-reverse;align-items:center;gap:40px;padding:56px 20px;color:var(--ink)}
+.hero{display:flex;flex-direction:row-reverse;align-items:center;gap:40px;padding:72px clamp(20px,5vw,80px);color:var(--ink)}
 .hero svg{flex:0 0 44%;max-width:44%;height:auto;aspect-ratio:6/5;border-radius:var(--r);background:linear-gradient(#f2c78b 0%,#9fc6d0 38%,#cfe3e0 55%)}
 .hero .in{flex:1}
 .hero h1{font-size:clamp(2.4rem,8vw,5rem);margin-bottom:.2em}
@@ -59,6 +57,9 @@ header nav a{color:#fff;text-decoration:none;font-size:.92rem;opacity:.9}
 .dg button{border:0;background:var(--mist);color:var(--ink);border-radius:8px;aspect-ratio:1;font:600 .85rem Manrope;cursor:pointer}
 .dg button:disabled{background:transparent;color:#9aa;text-decoration:line-through;cursor:not-allowed;opacity:.55}
 .dg button.sel{background:#8fb9bf;color:#1d3a3f}.dg button.rng{background:#e6efc9}
+header{padding-left:clamp(20px,5vw,80px);padding-right:clamp(20px,5vw,80px)}footer{padding-left:20px;padding-right:20px}
+@media(min-width:1100px){body{font-size:17px}.hero{min-height:78vh}.hero h1{font-size:5.2rem}.hero p{font-size:1.35rem}.gal{gap:16px}.am{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}}
+@media(max-width:600px){section{padding:44px 16px}.hero{padding:32px 16px}header nav{gap:10px}.btn{padding:12px 20px}}
 .dg{user-select:none;-webkit-user-select:none}.dg button{touch-action:none}.dg span{aspect-ratio:1}
 .sum{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
 .sum .row{display:flex;justify-content:space-between;padding:4px 0}.sum .tot{font:700 1.3rem Literata,serif;border-top:1px solid var(--line);margin-top:8px;padding-top:10px}
@@ -141,7 +142,7 @@ footer a{color:#fff}
 <p class="legend full" style="margin:0">Μέγιστος αριθμός ατόμων: 4.</p>
 <label>Άφιξη<input name="checkin" type="date" id="ci" min="2027-05-01" max="2027-10-30" required></label>
 <label>Αναχώρηση<input name="checkout" type="date" id="co" min="2027-05-01" max="2027-10-30" required><small id="coh" style="color:var(--sea);font-weight:600"></small></label>
-<label class="full">Μήνυμα<textarea name="message" rows="4"></textarea></label>
+<label class="full">Σχόλιο<textarea name="message" rows="4"></textarea></label>
 <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
 
 <div class="full"><button class="btn" type="submit">Στείλε αίτημα κράτησης</button></div>
@@ -196,10 +197,13 @@ const RETURNING = [];        // λίστα πελατών: emails παλιών �
 const $=s=>document.querySelector(s);
 const IC={email:'<path d="M3 6h18v12H3zM3 7l9 7 9-7"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',viber:'<path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6l-4 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M9 8c0 3 2 5 5 5l1-1.5-2-1-1 .8a3 3 0 0 1-1.3-1.3l.8-1L10 7z"/>',wa:'<path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.5z"/><path d="M9 8c0 4 3 7 7 7l1-2-2.5-1-1 1a5 5 0 0 1-2.5-2.5l1-1L11 8z"/>'};
 const MOB=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-const CT=[["Email",MOB?"mailto:"+OWNER_EMAIL:"https://mail.google.com/mail/?view=cm&to="+OWNER_EMAIL,"#56737d","email"],["Τηλέφωνο","tel:+"+PHONE,"#0b6e7f","phone"],["Viber","viber://chat?number="+(MOB?"%2B":"")+PHONE,"#7360f2","viber"],["WhatsApp","https://wa.me/"+PHONE,"#25d366","wa"]];
+const CT=[["Email",MOB?"mailto:"+OWNER_EMAIL:"https://mail.google.com/mail/?view=cm&to="+OWNER_EMAIL,"#56737d","email"],["Τηλέφωνο","tel:+"+PHONE,"#0b6e7f","phone"],["Viber",MOB?"viber://add?number="+PHONE:"viber://chat?number=%2B"+PHONE,"#7360f2","viber"],["WhatsApp","https://wa.me/"+PHONE,"#25d366","wa"]];
 const ico=c=>`<a class="ic" href="${c[1]}"${/^http/.test(c[1])?' target="_blank" rel="noopener"':""} style="background:${c[2]}" aria-label="${c[0]}" title="${c[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[c[3]]}</svg></a>`;
 $("#ct").innerHTML=CT.map(ico).join("");
 $("#fab").innerHTML=[CT[3],CT[1],CT[0]].map(ico).join("");
+function formText(){const f=$("#f"),v=n=>((f.elements[n]&&f.elements[n].value)||"").trim(),ag=[...document.querySelectorAll("#ka select")].map(s=>s.value).join(", ");return ["Νέα Κράτηση","","Ονοματεπώνυμο: "+v("name"),"Email: "+v("email"),"Τηλέφωνο: "+v("phone"),"Εθνικότητα: "+v("nationality"),"Γλώσσα: "+v("language"),"Άφιξη: "+(v("checkin")||a||""),"Αναχώρηση: "+(v("checkout")||b||""),"Ενήλικες: "+v("adults"),"Παιδιά: "+v("children")+(ag?" (ηλικίες: "+ag+")":""),EST?"Εκτίμηση συνόλου: "+EST:"","","Σχόλιο: "+v("message")].join("\n")}
+function openMail(e){e.preventDefault();const sub=encodeURIComponent("Νέα Κράτηση"),body=encodeURIComponent(formText());if(MOB)location.href="mailto:"+OWNER_EMAIL+"?subject="+sub+"&body="+body;else window.open("https://mail.google.com/mail/?view=cm&to="+OWNER_EMAIL+"&su="+sub+"&body="+body,"_blank","noopener")}
+document.querySelectorAll('a[aria-label="Email"]').forEach(x=>x.onclick=openMail);
 $("#bch").innerHTML=BEACHES.map(b=>`<a class="bc" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b[0]+" παραλία")}">${b[0]}<small>${b[1]} χλμ</small></a>`).join("");
 const opts=(a,b)=>Array.from({length:b-a+1},(_,i)=>`<option>${a+i}</option>`).join("");
 function initG(){$("#gs").innerHTML=opts(1,4);$("#gs").value=2;$("#kn").innerHTML=opts(0,2);kidsRender()}
