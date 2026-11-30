@@ -1,3 +1,4 @@
+[Uploading index (1).html…]()
 <!DOCTYPE html>
 <html lang="el">
 <head>
@@ -10,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Literata:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Το Σπίτι στο Βουνό","email":"skliroslefteris3@gmail.com","priceRange":"$80-$140"}</script>
 <style>
-:root{--bg:#f8f9f8;--ink:#2b3a36;--muted:#6b7b76;--pine:#52716a;--mist:#eef2f1;--sea:#538892;--sea2:#46777f;--card:#fff;--line:#e2e8e6;--r:14px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#f8f9f8;--ink:#2b3a36;--muted:#6b7b76;--pine:#52716a;--mist:#eef2f1;--sea:#538892;--sea2:#46777f;--card:#fff;--line:#e2e8e6;--r:14px;box-sizing:border-box}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c19;--ink:#e8f0ee;--muted:#9bb2ac;--pine:#0a1411;--mist:#16292a;--sea:#3fb4c6;--sea2:#2f95a6;--card:#162622;--line:#27403a}}
 :root[data-theme="dark"]{--bg:#0f1c19;--ink:#e8f0ee;--muted:#9bb2ac;--pine:#0a1411;--mist:#16292a;--sea:#3fb4c6;--sea2:#2f95a6;--card:#162622;--line:#27403a}
 html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
@@ -57,7 +58,7 @@ header nav a{color:#fff;text-decoration:none;font-size:.92rem;opacity:.9}
 .dg button{border:0;background:var(--mist);color:var(--ink);border-radius:8px;aspect-ratio:1;font:600 .85rem Manrope;cursor:pointer}
 .dg button:disabled{background:transparent;color:#9aa;text-decoration:line-through;cursor:not-allowed;opacity:.55}
 .dg button.sel{background:#8fb9bf;color:#1d3a3f}.dg button.rng{background:#e6efc9}
-header{padding-left:clamp(20px,6vw,120px);padding-right:clamp(20px,6vw,120px)}footer{padding-left:20px;padding-right:20px}
+html,body{margin:0;padding:0;width:100%;max-width:100%}body{overflow-x:clip}header{margin:0;top:0}header{padding-left:clamp(20px,6vw,120px);padding-right:clamp(20px,6vw,120px)}footer{padding-left:20px;padding-right:20px}
 @media(min-width:1100px){body{font-size:17px}.hero{min-height:78vh}.hero h1{font-size:5.2rem}.hero p{font-size:1.35rem}.gal{gap:16px}.am{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}}
 @media(max-width:600px){section{padding:44px 16px}.hero{padding:32px 16px}header nav{gap:10px}.btn{padding:12px 20px}}
 .gal button{border-radius:20px;box-shadow:0 8px 24px rgba(30,60,55,.14);transition:transform .25s,box-shadow .25s;border:4px solid #fff}.gal button:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(30,60,55,.22)}.hero svg{box-shadow:0 24px 56px rgba(30,60,55,.2)}#lbp{box-shadow:0 20px 60px #0008}
