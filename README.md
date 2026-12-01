@@ -1,7 +1,10 @@
+<!DOCTYPE html>
 <html lang="el">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://api.web3forms.com https://formsubmit.co; frame-src https://www.google.com https://maps.google.com; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Το Σπίτι στο Βουνό – Διακοπές με θέα το βουνό κοντά στη θάλασσα</title>
 <meta name="description" content="Γραφικό σπίτι με θέα το βουνό, κοντά σε παραλίες, εστιατόρια, φαρμακείο, σούπερ μάρκετ και καφέ. 30 λεπτά από το κέντρο. Κλείσε απευθείας με 10% έκπτωση.">
 <meta property="og:title" content="Το Σπίτι στο Βουνό"><meta property="og:type" content="website">
@@ -125,16 +128,16 @@ footer a{color:#fff}
 </div></section>
 
 <section id="location"><h2>Τοποθεσία</h2>
-<div class="loc"><div class="map" id="map"><div><p>Εδώ μπαίνει ο χάρτης με το στίγμα του σπιτιού.</p><a class="btn" id="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Patras+Greece">Άνοιγμα στο Google Maps</a></div></div>
+<div class="loc"><div class="map" id="map"><div><p>Εδώ μπαίνει ο χάρτης με το στίγμα του σπιτιού.</p><a class="btn" id="maplink" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Patras+Greece">Άνοιγμα στο Google Maps</a></div></div>
 <div><ul class="near"><li>Φούρνος<span>&lt; 5 χλμ</span></li><li>Εστιατόρια<span>&lt; 5 χλμ</span></li><li>Καφέ<span>&lt; 5 χλμ</span></li><li>Σούπερ μάρκετ<span>&lt; 5 χλμ</span></li><li>Φαρμακείο<span>&lt; 5 χλμ</span></li></ul><h3 style="margin-top:20px;font-size:1.1rem">Παραλίες</h3><div class="beaches" id="bch"></div><p><b>Το κέντρο της πόλης απέχει μόλις 30 λεπτά.</b></p></div></div></section>
 
 <section id="contact"><h2>Επικοινωνία</h2>
 <div class="contact" id="ct"></div>
 <form id="f" novalidate>
-<label>Ονοματεπώνυμο<input name="name" required autocomplete="name"></label>
-<label>Email<input name="email" type="email" required autocomplete="email"></label>
-<label>Τηλέφωνο<input name="phone" type="tel" autocomplete="tel"></label>
-<label>Εθνικότητα<input name="nationality" autocomplete="off"></label>
+<label>Ονοματεπώνυμο<input name="name" required autocomplete="name" maxlength="80"></label>
+<label>Email<input name="email" type="email" required autocomplete="email" maxlength="120"></label>
+<label>Τηλέφωνο<input name="phone" type="tel" autocomplete="tel" maxlength="25"></label>
+<label>Εθνικότητα<input name="nationality" autocomplete="off" maxlength="60"></label>
 <label>Γλώσσα προτίμησης<select name="language"><option>Ελληνικά</option><option selected>English</option><option>Deutsch</option><option>Français</option><option>Italiano</option><option>Русский</option><option>Άλλη</option></select></label>
 <label>Αριθμός ενηλίκων<select name="adults" id="gs"></select></label>
 <label>Αριθμός παιδιών<select name="children" id="kn"></select></label>
@@ -142,7 +145,7 @@ footer a{color:#fff}
 <p class="legend full" style="margin:0">Μέγιστος αριθμός ατόμων: 4.</p>
 <label>Άφιξη<input name="checkin" type="date" id="ci" min="2027-05-01" max="2027-10-30" required></label>
 <label>Αναχώρηση<input name="checkout" type="date" id="co" min="2027-05-01" max="2027-10-30" required><small id="coh" style="color:var(--sea);font-weight:600"></small></label>
-<label class="full">Σχόλιο<textarea name="message" rows="4"></textarea></label>
+<label class="full">Σχόλιο<textarea name="message" rows="4" maxlength="1000"></textarea></label>
 <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
 
 <div class="full"><button class="btn" type="submit">Στείλε αίτημα κράτησης</button></div>
@@ -197,15 +200,16 @@ const RETURNING = [];        // λίστα πελατών: emails παλιών �
 const $=s=>document.querySelector(s);
 const IC={email:'<path d="M3 6h18v12H3zM3 7l9 7 9-7"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',viber:'<path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6l-4 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M9 8c0 3 2 5 5 5l1-1.5-2-1-1 .8a3 3 0 0 1-1.3-1.3l.8-1L10 7z"/>',wa:'<path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.5z"/><path d="M9 8c0 4 3 7 7 7l1-2-2.5-1-1 1a5 5 0 0 1-2.5-2.5l1-1L11 8z"/>'};
 const MOB=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+try{if(top!==self&&/\.(github\.io|netlify\.app|pages\.dev|vercel\.app)$/i.test(location.hostname))top.location=self.location}catch(e){document.documentElement.style.display="none"}
 const CT=[["Email",MOB?"mailto:"+OWNER_EMAIL:"https://mail.google.com/mail/?view=cm&to="+OWNER_EMAIL,"#56737d","email"],["Τηλέφωνο","tel:+"+PHONE,"#0b6e7f","phone"],["Viber",MOB?"viber://add?number="+PHONE:"viber://chat?number=%2B"+PHONE,"#7360f2","viber"],["WhatsApp","https://wa.me/"+PHONE,"#25d366","wa"]];
-const ico=c=>`<a class="ic" href="${c[1]}"${/^http/.test(c[1])?' target="_blank" rel="noopener"':""} style="background:${c[2]}" aria-label="${c[0]}" title="${c[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[c[3]]}</svg></a>`;
+const ico=c=>`<a class="ic" href="${c[1]}"${/^http/.test(c[1])?' target="_blank" rel="noopener noreferrer"':""} style="background:${c[2]}" aria-label="${c[0]}" title="${c[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[c[3]]}</svg></a>`;
 $("#ct").innerHTML=CT.map(ico).join("");
 $("#fab").innerHTML=[CT[3],CT[1],CT[0]].map(ico).join("");
 function formText(){const f=$("#f"),v=n=>((f.elements[n]&&f.elements[n].value)||"").trim(),ag=[...document.querySelectorAll("#ka select")].map(s=>s.value).join(", ");return ["Νέα Κράτηση","","Ονοματεπώνυμο: "+v("name"),"Email: "+v("email"),"Τηλέφωνο: "+v("phone"),"Εθνικότητα: "+v("nationality"),"Γλώσσα: "+v("language"),"Άφιξη: "+(v("checkin")||a||""),"Αναχώρηση: "+(v("checkout")||b||""),"Ενήλικες: "+v("adults"),"Παιδιά: "+v("children")+(ag?" (ηλικίες: "+ag+")":""),EST?"Εκτίμηση συνόλου: "+EST:"","","Σχόλιο: "+v("message")].join("\n")}
-function openMail(e){e.preventDefault();const sub=encodeURIComponent("Νέα Κράτηση"),body=encodeURIComponent(formText());if(MOB)location.href="mailto:"+OWNER_EMAIL+"?subject="+sub+"&body="+body;else window.open("https://mail.google.com/mail/?view=cm&to="+OWNER_EMAIL+"&su="+sub+"&body="+body,"_blank","noopener")}
+function openMail(e){e.preventDefault();const sub=encodeURIComponent("Νέα Κράτηση"),body=encodeURIComponent(formText());if(MOB)location.href="mailto:"+OWNER_EMAIL+"?subject="+sub+"&body="+body;else window.open("https://mail.google.com/mail/?view=cm&to="+OWNER_EMAIL+"&su="+sub+"&body="+body,"_blank","noopener,noreferrer")}
 document.querySelectorAll('a[aria-label="Email"]').forEach(x=>x.onclick=openMail);
 document.querySelectorAll("[data-book]").forEach(x=>x.onclick=e=>{e.preventDefault();const r=$("#avail").getBoundingClientRect(),inCal=r.top<innerHeight*.5&&r.bottom>innerHeight*.3;$(inCal?"#contact":"#avail").scrollIntoView({behavior:"smooth"})});
-$("#bch").innerHTML=BEACHES.map(b=>`<a class="bc" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b[0]+" παραλία")}">${b[0]}<small>${b[1]} χλμ</small></a>`).join("");
+$("#bch").innerHTML=BEACHES.map(b=>`<a class="bc" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b[0]+" παραλία")}">${b[0]}<small>${b[1]} χλμ</small></a>`).join("");
 const opts=(a,b)=>Array.from({length:b-a+1},(_,i)=>`<option>${a+i}</option>`).join("");
 function initG(){$("#gs").innerHTML=opts(1,4);$("#gs").value=2;$("#kn").innerHTML=opts(0,2);kidsRender()}
 function sync(){const ad=+$("#gs").value,kn=+$("#kn").value;$("#gs").innerHTML=opts(1,4-kn);$("#gs").value=ad;$("#kn").innerHTML=opts(0,4-ad);$("#kn").value=kn;kidsRender()}
@@ -258,7 +262,7 @@ function summary(){
  $("#go").onclick=()=>{$("#ci").value=a;$("#co").value=b;$("#contact").scrollIntoView()};$("#clr").onclick=()=>{a=b=null;build()};
 }
 /* Ημερολόγιο: επιλογή μέρων (1–15), άφιξη = πρώτη μέρα, αναχώρηση = τελευταία */
-let EST="",MSG="";
+let EST="",MSG="",LASTSEND=0;const OPENED=Date.now();
 const canDep=s=>a&&!b&&s>a&&dlist(a,s).slice(0,-1).every(x=>!isBooked(x));
 const dlist=(x,y)=>{const r=[],d=new Date(x+"T00:00"),e=new Date(y+"T00:00");for(;d<=e;d.setDate(d.getDate()+1))r.push(iso(d.getFullYear(),d.getMonth()+1,d.getDate()));return r};
 function build(){
@@ -308,11 +312,15 @@ $("#f").onsubmit=async e=>{
  e.preventDefault();const f=e.target,m=$("#msg");m.className="";
  if(f._gotcha.value)return;
  if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)||!f.checkin.value||!f.checkout.value||f.checkout.value<=f.checkin.value||f.checkin.value<"2027-05-01"||f.checkout.value>"2027-10-30"){m.className="err";m.textContent="Συμπλήρωσε όνομα, έγκυρο email και σωστές ημερομηνίες (01/05/2027 – 30/10/2027).";return}
- const ages=[...document.querySelectorAll("#ka select")].map(s=>s.value).join(", ")||"-",ref=code(),data=Object.fromEntries(new FormData(f));delete data._gotcha;data.reference=ref;data._replyto=data.email;data.returning=isRet()?"ΝΑΙ":"όχι";data.estimate=EST;data._subject="Νέο αίτημα κράτησης "+ref;
+ const ages=[...document.querySelectorAll("#ka select")].map(s=>s.value).join(", ")||"-",ref=code(),data=Object.fromEntries(new FormData(f));delete data._gotcha;data.reference=ref;for(const k in data)if(typeof data[k]==="string")data[k]=String(data[k]).replace(/[\u0000-\u0008\u000B-\u001F\u007F<>]/g," ").trim().slice(0,k==="message"?1000:120);
+ if(data.phone&&!/^[0-9+()\- ]{6,25}$/.test(data.phone)){m.className="err";m.textContent="Το τηλέφωνο δεν είναι έγκυρο.";return}
+ if(Date.now()-OPENED<3000)return;
+ if(Date.now()-LASTSEND<30000){m.className="err";m.textContent="Παρακαλώ περίμενε λίγα δευτερόλεπτα πριν ξαναστείλεις.";return}
+ data.botcheck="";data._replyto=data.email;data.returning=isRet()?"ΝΑΙ":"όχι";data.estimate=EST;data._subject="Νέο αίτημα κράτησης "+ref;
  try{
   if(FORM_ENDPOINT){if(WEB3_KEY){data.access_key=WEB3_KEY;data.subject=data._subject;data.from_name=data.name}const r=await fetch(WEB3_KEY?"https://api.web3forms.com/submit":FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});const j=await r.json();if(!r.ok||!(j.success===true||j.success==="true"))throw 0}
   else{const body=`Κωδικός: ${ref}\nΌνομα: ${data.name}\nEmail: ${data.email}\nΤηλ: ${data.phone}\nΆφιξη: ${data.checkin}\nΑναχώρηση: ${data.checkout}\nΕθνικότητα: ${data.nationality}\nΓλώσσα: ${data.language}\nΕνήλικες: ${data.adults}\nΠαιδιά: ${data.children}\nΗλικίες παιδιών: ${ages}\n\n${data.message}`;location.href=`mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(body)}`}
-  m.className="ok";m.textContent=`Ευχαριστούμε! Το αίτημά σου καταχωρήθηκε. Κωδικός αναφοράς: ${ref}. Θα σου απαντήσουμε σύντομα στο email σου.`;f.reset();initG();
+  LASTSEND=Date.now();m.className="ok";m.textContent=`Ευχαριστούμε! Το αίτημά σου καταχωρήθηκε. Κωδικός αναφοράς: ${ref}. Θα σου απαντήσουμε σύντομα στο email σου.`;f.reset();initG();
  }catch(_){const t=`Κωδικός: ${ref}\nΌνομα: ${data.name}\nEmail: ${data.email}\nΤηλ: ${data.phone}\nΆφιξη: ${data.checkin}\nΑναχώρηση: ${data.checkout}\nΕνήλικες: ${data.adults}, Παιδιά: ${data.children} (${ages})\nΕθνικότητα: ${data.nationality}\nΓλώσσα: ${data.language}\n${data.message}`;m.className="err";m.innerHTML=`Η αυτόματη αποστολή δεν ολοκληρώθηκε. Στείλε το αίτημα με ένα κλικ: <a href="mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(t)}">Email</a> · <a href="https://wa.me/${PHONE}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">WhatsApp</a>`}
 };
 </script>
