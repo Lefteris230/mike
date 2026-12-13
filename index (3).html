@@ -74,7 +74,14 @@ html,body{margin:0;padding:0;width:100%;max-width:100%}body{overflow-x:clip}head
 .loc{display:grid;gap:24px;grid-template-columns:1.3fr 1fr}
 @media(max-width:760px){.loc{grid-template-columns:1fr}}
 .map{min-height:300px;border-radius:var(--r);background:linear-gradient(135deg,var(--mist),#b9d3d0);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
-.map iframe{width:100%;height:100%;min-height:300px;border:0;border-radius:var(--r)}
+.map{display:block;overflow:hidden;padding:0;min-height:320px}
+.map iframe{display:block;width:100%;height:320px;min-height:320px;border:0;border-radius:var(--r)}
+.map-actions{display:flex;gap:10px;flex-wrap:wrap;padding:14px;justify-content:center}
+.gal button{background-position:center;background-repeat:no-repeat;background-size:cover}
+.gal button.has-photo{position:relative}
+.gal button.has-photo:after{content:attr(data-caption);position:absolute;left:12px;bottom:10px;color:#fff;text-shadow:0 2px 6px #000;background:#0005;padding:4px 8px;border-radius:8px}
+#lbp{background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important}
+#lbp img{max-width:94vw;max-height:78vh;object-fit:contain;display:block;margin:auto}
 ul.near{list-style:none;padding:0;margin:0}ul.near li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0}
 .contact{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
 form{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:grid;gap:14px;grid-template-columns:1fr 1fr}
@@ -120,15 +127,15 @@ footer a{color:#fff}
 <div class="sum" aria-live="polite" id="sum">Επίλεξε ημερομηνίες για να δεις το σύνολο.</div></section>
 
 <section id="reviews"><h2>Αξιολογήσεις επισκεπτών</h2>
-<div class="badges"><div>Google: [Χ,Χ] / 5</div><div>Booking.com: [Χ,Χ] / 10</div></div>
+<div class="badges"><div id="google-rating">Google: Φόρτωση βαθμολογίας…</div><div>Booking.com: [Χ,Χ] / 10</div></div>
 <!-- ΑΝΤΙΚΑΤΑΣΤΗΣΕ ΜΕ ΠΡΑΓΜΑΤΙΚΕΣ ΚΡΙΤΙΚΕΣ. Μην δημοσιεύεις κριτικές που δεν είναι αληθινές. -->
-<div class="rev">
-<div class="rv"><div class="src">Google</div><div class="st">★★★★★</div><p>[Κείμενο πραγματικής κριτικής]</p><small>[Όνομα επισκέπτη]</small></div>
-<div class="rv"><div class="src">Booking.com</div><div class="st">★★★★★</div><p>[Κείμενο πραγματικής κριτικής]</p><small>[Όνομα επισκέπτη]</small></div>
+<div class="rev" id="review-cards">
+<div class="rv"><div class="src">Google</div><p>Δες τις δημοσιευμένες αξιολογήσεις μας απευθείας στο Google.</p><a href="https://maps.app.goo.gl/toAnwbuwwFpFTo9V7" target="_blank" rel="noopener noreferrer">Προβολή αξιολογήσεων Google</a></div>
+<div class="rv"><div class="src">Booking.com</div><p>Οι αξιολογήσεις Booking.com θα εμφανιστούν όταν προστεθεί ο αντίστοιχος σύνδεσμος.</p></div>
 </div></section>
 
 <section id="location"><h2>Τοποθεσία</h2>
-<div class="loc"><div class="map" id="map"><div><p>Εδώ μπαίνει ο χάρτης με το στίγμα του σπιτιού.</p><a class="btn" id="maplink" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Patras+Greece">Άνοιγμα στο Google Maps</a></div></div>
+<div class="map" id="map"><iframe id="mapframe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Προεπισκόπηση τοποθεσίας στο Google Maps" src="https://www.google.com/maps?output=embed&amp;q=https%3A%2F%2Fmaps.app.goo.gl%2Fm3c8LoLYa8eZApnS7"></iframe><div class="map-actions"><a class="btn" id="maplink" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/m3c8LoLYa8eZApnS7">Άνοιγμα στο Google Maps</a></div></div>
 <div><ul class="near"><li>Φούρνος<span>&lt; 5 χλμ</span></li><li>Εστιατόρια<span>&lt; 5 χλμ</span></li><li>Καφέ<span>&lt; 5 χλμ</span></li><li>Σούπερ μάρκετ<span>&lt; 5 χλμ</span></li><li>Φαρμακείο<span>&lt; 5 χλμ</span></li></ul><h3 style="margin-top:20px;font-size:1.1rem">Παραλίες</h3><div class="beaches" id="bch"></div><p><b>Το κέντρο της πόλης απέχει μόλις 30 λεπτά.</b></p></div></div></section>
 
 <section id="contact"><h2>Επικοινωνία</h2>
@@ -167,12 +174,23 @@ const BOOKED = []; // κλεισμένες (από,έως)
 const WEB3_KEY = "afb63423-44c6-4ae7-bc60-fe809a5ffc09"; // ΠΡΟΤΙΜΗΣΗ: βάλε εδώ το Access Key του web3forms.com (δωρεάν, χωρίς επιβεβαίωση). Αν μείνει κενό, χρησιμοποιείται το FormSubmit.
 let FORM_ENDPOINT = "https://formsubmit.co/ajax/skliroslefteris3@gmail.com"; // Στέλνει τα αιτήματα στο email σου. Την πρώτη φορά το FormSubmit θα σου στείλει email επιβεβαίωσης: πάτησε το link. Αν αποτύχει, ανοίγει το email του πελάτη με το αίτημα έτοιμο.
 const OWNER_EMAIL = "skliroslefteris3@gmail.com";
-const MAP_EMBED = "";      // βάλε εδώ το src του Google Maps embed (Share > Embed a map)
-// Φωτογραφίες: βάλε στο url τη διαδρομή της φωτό (π.χ. "photos/salon.jpg"). Το t είναι η ετικέτα που φαίνεται ΜΟΝΟ όταν ανοίγει η μεγέθυνση.
+const MAP_EMBED = "";      // Για να εμφανιστεί ο χάρτης μέσα στη σελίδα, συμπλήρωσε το iframe src από Google Maps > Κοινοποίηση > Ενσωμάτωση χάρτη.
+const MAP_LINK = "https://maps.app.goo.gl/m3c8LoLYa8eZApnS7"; // Σύνδεσμος ακριβούς σημείου που έστειλε ο ιδιοκτήτης.
+const GOOGLE_REVIEWS_URL = "https://maps.app.goo.gl/toAnwbuwwFpFTo9V7"; // Σύνδεσμος Google που έδωσε ο ιδιοκτήτης.
+const BOOKING_REVIEWS_URL = ""; // Πρόσθεσε εδώ τον σύνδεσμο του καταλύματος/αξιολογήσεων Booking.com.
+// Οι πρώτες τρεις φωτογραφίες χρησιμοποιούν τις διευθύνσεις που δόθηκαν. Συμπλήρωσε τις υπόλοιπες όταν έχεις τις αντίστοιχες φωτογραφίες.
 const PHOTOS = [
- {url:"",t:"Θέα από τη βεράντα"},{url:"",t:"Σαλόνι"},{url:"",t:"Κουζίνα"},{url:"",t:"Υπνοδωμάτιο"},
- {url:"",t:"Μπάνιο"},{url:"",t:"Κήπος"},{url:"",t:"Είσοδος"},{url:"",t:"Μπάρμπεκιου"},{url:"",t:"Τραπεζαρία"}
-]; // <!-- ΑΝΤΙΚΑΤΑΣΤΗΣΕ ΜΕ ΤΗ ΔΙΚΗ ΣΟΥ ΦΩΤΟ: {t:"Σαλόνι",url:"photos/salon.jpg"} -->
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029053.jpg?k=657fc15eaf0bfe4533038b471500859ad6a54e8ce8e7d0eb16a37d3e4e629efa&o=",t:"Σαλόνι"},
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477028995.jpg?k=3d942fc4d8d32a60e2a7a7b1b97a32a73cbe614f74495458e74f0e3f3ad93365&o=",t:"Κουζίνα"},
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029070.jpg?k=f7cbfafaef0e03d454f4864475216af4ee1273f0eed519393a740340b1933870&o=",t:"Μπάνιο"},
+ {url:"",t:"Υπνοδωμάτιο"},
+ {url:"",t:"Υπνοδωμάτιο"},
+ {url:"",t:"Τραπεζαρία"},
+ {url:"",t:"Μπάνιο"},
+ {url:"",t:"Εξωτερικός χώρος"},
+ {url:"",t:"Μπάρμπεκιου"},
+ {url:"",t:"Αυλή"}
+];
 /* Παροχές: εικονίδιο (SVG paths) + μία λέξη */
 const AM = [
  ["Wi-Fi",'<path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1"/>'],
@@ -219,13 +237,18 @@ const fmt=s=>new Date(s+"T00:00").toLocaleDateString("el-GR",{weekday:"short",da
 document.querySelectorAll("#hn,#h1,#fn").forEach(e=>e.textContent=HOUSE);
 $("#yr").textContent=new Date().getFullYear();
 $("#am").innerHTML=AM.map(a=>`<div><svg viewBox="0 0 24 24" aria-hidden="true">${a[1]}</svg>${a[0]}</div>`).join("");
-if(MAP_EMBED){$("#map").innerHTML=`<iframe src="${MAP_EMBED}" loading="lazy" title="Χάρτης"></iframe>`}
+if(MAP_EMBED){const mf=$("#mapframe");if(mf)mf.src=MAP_EMBED;}
+const ml=$("#maplink"); if(ml) ml.href=MAP_LINK;
+const reviewLinks=[];
+if(GOOGLE_REVIEWS_URL) reviewLinks.push(`<a class="btn" target="_blank" rel="noopener noreferrer" href="${GOOGLE_REVIEWS_URL}">Διάβασε τις αξιολογήσεις μας στο Google</a>`);
+if(BOOKING_REVIEWS_URL) reviewLinks.push(`<a class="btn" target="_blank" rel="noopener noreferrer" href="${BOOKING_REVIEWS_URL}">Διάβασε τις αξιολογήσεις μας στο Booking.com</a>`);
+if(reviewLinks.length){const rb=document.createElement("div");rb.className="contact";rb.style.marginTop="18px";rb.innerHTML=reviewLinks.join("");$("#reviews").appendChild(rb);}
 
 /* Gallery + lightbox */
-const bg=p=>p.url?`url(${p.url}) center/cover`:"linear-gradient(135deg,#d5e0de,#b3c7c4)";
-$("#gal").innerHTML=PHOTOS.map((p,i)=>`<button data-i="${i}" style="background:${bg(p)}" aria-label="Φωτογραφία ${p.t}"></button>`).join("");
+const bg=p=>p.url?`url("${p.url}") center/cover`:"linear-gradient(135deg,#d5e0de,#b3c7c4)";
+$("#gal").innerHTML=PHOTOS.map((p,i)=>`<button data-i="${i}" data-caption="${p.t}" class="${p.url?'has-photo':''}" style="background-image:${bg(p)}" aria-label="Φωτογραφία ${p.t}" ${p.url?`title="${p.t}"`:""}></button>`).join("");
 let cur=0;const lb=$("#lb"),lbp=$("#lbp");
-function show(i){cur=(i+PHOTOS.length)%PHOTOS.length;lbp.style.background=bg(PHOTOS[cur]);lbp.textContent=PHOTOS[cur].t}
+function show(i){cur=(i+PHOTOS.length)%PHOTOS.length;const p=PHOTOS[cur];lbp.style.background=p.url?`url("${p.url}") center/contain no-repeat`:"linear-gradient(135deg,#d5e0de,#b3c7c4)";lbp.innerHTML=p.url?`<img src="${p.url}" alt="${p.t}" decoding="async">`:`<span>${p.t}</span>`}
 $("#gal").onclick=e=>{const b=e.target.closest("button");if(b){show(+b.dataset.i);lb.classList.add("on");$("#cl").focus()}};
 $("#pv").onclick=()=>show(cur-1);$("#nx").onclick=()=>show(cur+1);$("#cl").onclick=()=>lb.classList.remove("on");
 document.addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return;if(e.key==="Escape")lb.classList.remove("on");if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)});
@@ -323,6 +346,33 @@ $("#f").onsubmit=async e=>{
   LASTSEND=Date.now();m.className="ok";m.textContent=`Ευχαριστούμε! Το αίτημά σου καταχωρήθηκε. Κωδικός αναφοράς: ${ref}. Θα σου απαντήσουμε σύντομα στο email σου.`;f.reset();initG();
  }catch(_){const t=`Κωδικός: ${ref}\nΌνομα: ${data.name}\nEmail: ${data.email}\nΤηλ: ${data.phone}\nΆφιξη: ${data.checkin}\nΑναχώρηση: ${data.checkout}\nΕνήλικες: ${data.adults}, Παιδιά: ${data.children} (${ages})\nΕθνικότητα: ${data.nationality}\nΓλώσσα: ${data.language}\n${data.message}`;m.className="err";m.innerHTML=`Η αυτόματη αποστολή δεν ολοκληρώθηκε. Στείλε το αίτημα με ένα κλικ: <a href="mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(t)}">Email</a> · <a href="https://wa.me/${PHONE}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">WhatsApp</a>`}
 };
+
+// Google Places rating: απαιτούνται Google Maps JavaScript API key και Place ID.
+// Συμπλήρωσε τα δύο πεδία. Περιόρισε το API key στο domain της ιστοσελίδας σου.
+const GOOGLE_MAPS_API_KEY = "";
+const GOOGLE_PLACE_ID = "";
+function loadGoogleRating(){
+  const target=$("#google-rating");
+  if(!GOOGLE_MAPS_API_KEY || !GOOGLE_PLACE_ID){
+    target.textContent="Google: απαιτείται ρύθμιση API";
+    return;
+  }
+  window.initLefkasGoogleRating=()=>{
+    try{
+      const service=new google.maps.places.PlacesService(document.createElement("div"));
+      service.getDetails({placeId:GOOGLE_PLACE_ID,fields:["rating","user_ratings_total","url"]},(place,status)=>{
+        if(status==="OK" && place){
+          target.textContent=`Google: ${Number(place.rating).toFixed(1)} / 5 (${place.user_ratings_total||0} αξιολογήσεις)`;
+          if(place.url){const a=document.createElement("a");a.href=place.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=" Δες όλες τις αξιολογήσεις";target.appendChild(a);}
+        }else target.textContent="Google: δεν ήταν δυνατή η ανάκτηση βαθμολογίας";
+      });
+    }catch(e){target.textContent="Google: προσωρινά μη διαθέσιμη βαθμολογία";}
+  };
+  const script=document.createElement("script");
+  script.src=`https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(GOOGLE_MAPS_API_KEY)}&libraries=places&callback=initLefkasGoogleRating`;
+  script.async=true;script.defer=true;document.head.appendChild(script);
+}
+loadGoogleRating();
 </script>
 </body>
 </html>
