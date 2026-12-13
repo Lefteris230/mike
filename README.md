@@ -1,6 +1,4 @@
-<!DOCTYPE html>
-<html lang="el">
-<head>
+<html lang="el"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://api.web3forms.com https://formsubmit.co; frame-src https://www.google.com https://maps.google.com; form-action 'self'; base-uri 'none'; object-src 'none'">
