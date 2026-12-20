@@ -138,6 +138,11 @@ footer a{color:#fff}
 
 /* ---- v6: στοίχιση στο κέντρο ---- */
 .gal,.cal-wrap,#sum{margin-left:auto;margin-right:auto}
+
+/* ---- v7: παροχές 4 στήλες x 4 γραμμές ---- */
+.am{grid-template-columns:repeat(4,1fr);gap:10px}
+.am div{padding:12px 6px;font-size:.82rem}
+@media(max-width:560px){.am{gap:6px}.am div{padding:8px 2px;font-size:.7rem}.am svg{width:22px;height:22px}}
 </style>
 </head>
 <body>
