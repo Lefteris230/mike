@@ -143,6 +143,12 @@ footer a{color:#fff}
 .am{grid-template-columns:repeat(4,1fr);gap:10px}
 .am div{padding:12px 6px;font-size:.82rem}
 @media(max-width:560px){.am{gap:6px}.am div{padding:8px 2px;font-size:.7rem}.am svg{width:22px;height:22px}}
+
+/* ---- v8: συμπαγές πλέγμα φωτογραφιών ---- */
+.gal{gap:4px}
+.gal button{border-width:2px;position:relative}
+.gal button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gal button:first-child{height:auto;aspect-ratio:auto;align-self:stretch}
 </style>
 </head>
 <body>
@@ -227,16 +233,16 @@ const BOOKING_REVIEWS_URL = "https://www.booking.com/searchresults.html?ss=GIANN
 // Οι πρώτες τρεις φωτογραφίες χρησιμοποιούν τις διευθύνσεις που δόθηκαν. Συμπλήρωσε τις υπόλοιπες όταν έχεις τις αντίστοιχες φωτογραφίες.
 const PHOTOS = [   // url = φωτογραφία, t = λεζάντα (άφησέ την κενή αν δεν θες λεζάντα)
  {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029053.jpg?k=657fc15eaf0bfe4533038b471500859ad6a54e8ce8e7d0eb16a37d3e4e629efa&o=",t:"Σαλόνι"},
- {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477027311.jpg?k=62681ca127a08448ca68219771f6063fb86f0df22a1cb8e10e0f528f21e62403&o=",t:""},
- {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029093.jpg?k=844fb041be6b96a8de9e6172990fe7fa43be8ecc2591579b507a6cb04fbcdd6e&o=",t:""},
- {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029053.jpg?k=657fc15eaf0bfe4533038b471500859ad6a54e8ce8e7d0eb16a37d3e4e629efa&o=",t:""},
- {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029053.jpg?k=657fc15eaf0bfe4533038b471500859ad6a54e8ce8e7d0eb16a37d3e4e629efa&o=",t:""},
- {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477028985.jpg?k=5e4024a3fff859fe8f4ffcbd8d2cbed79eb2360bb42bbb7554985fac62ad951b&o=",t:""},
- {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477028990.jpg?k=c08b8b5614dd1ef30c3c1b21071a5b51708344d32d192c6ffbad176b12220762&o=",t:""},
- {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029004.jpg?k=927096d9f761dc3f10c0e90ebb91299f2a4d869c8b2f953337a3fd88a4ca775a&o=",t:""},
- {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029148.jpg?k=5bd3cfa0ecd4b478b29ce4b759e7f3f0eb62ee8422f190ea7fc941a2a82f44ee&o=",t:""},
- {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477028995.jpg?k=3d942fc4d8d32a60e2a7a7b1b97a32a73cbe614f74495458e74f0e3f3ad93365&o=",t:""},
- {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029014.jpg?k=97978699383067c2a42f845e1dabd8c04c538d1d8c578da03fbf2fc8489d8f19&o=",t:""},
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477027311.jpg?k=62681ca127a08448ca68219771f6063fb86f0df22a1cb8e10e0f528f21e62403&o=",t:"Καναπές"},
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029093.jpg?k=844fb041be6b96a8de9e6172990fe7fa43be8ecc2591579b507a6cb04fbcdd6e&o=",t:"Αυλή"},
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029053.jpg?k=657fc15eaf0bfe4533038b471500859ad6a54e8ce8e7d0eb16a37d3e4e629efa&o=",t:"Τραπέζι"},
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029053.jpg?k=657fc15eaf0bfe4533038b471500859ad6a54e8ce8e7d0eb16a37d3e4e629efa&o=",t:"Καρέκλα"},
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477028985.jpg?k=5e4024a3fff859fe8f4ffcbd8d2cbed79eb2360bb42bbb7554985fac62ad951b&o=",t:"Κρεβατοκάμαρα 1"},
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477028990.jpg?k=c08b8b5614dd1ef30c3c1b21071a5b51708344d32d192c6ffbad176b12220762&o=",t:"Κρεβατοκάμαρα 2"},
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029004.jpg?k=927096d9f761dc3f10c0e90ebb91299f2a4d869c8b2f953337a3fd88a4ca775a&o=",t:"Κρεβατοκάμαρα 3"},
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029148.jpg?k=5bd3cfa0ecd4b478b29ce4b759e7f3f0eb62ee8422f190ea7fc941a2a82f44ee&o=",t:"Σαλόνι 2"},
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477028995.jpg?k=3d942fc4d8d32a60e2a7a7b1b97a32a73cbe614f74495458e74f0e3f3ad93365&o=",t:"Κουζίνα"},
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029014.jpg?k=97978699383067c2a42f845e1dabd8c04c538d1d8c578da03fbf2fc8489d8f19&o=",t:"Μπάνιο"},
  {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029026.jpg?k=7782debaf219b581c8225318bf23d6cf66c79ba088bb3f3d18a803412e31ea37&o=",t:""},
  {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029061.jpg?k=32c2c6a192d7294d0df639fd81b7d76dade06fa95b0d24eb4a7ff1ede413743d&o=",t:""},
  {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029070.jpg?k=f7cbfafaef0e03d454f4864475216af4ee1273f0eed519393a740340b1933870&o=",t:""},
