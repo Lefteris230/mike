@@ -74,7 +74,7 @@ html,body{margin:0;padding:0;width:100%;max-width:100%}body{overflow-x:clip}head
 @media(max-width:760px){.loc{grid-template-columns:1fr}}
 .map{min-height:300px;border-radius:var(--r);background:linear-gradient(135deg,var(--mist),#b9d3d0);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
 .map{display:block;overflow:hidden;padding:0;min-height:320px}
-.map iframe{display:block;width:100%;height:min(72vh,640px);min-height:440px;border:0;border-radius:var(--r)}
+.map iframe{display:block;width:100%;height:320px;min-height:320px;border:0;border-radius:var(--r)}
 .map-actions{display:flex;gap:10px;flex-wrap:wrap;padding:14px;justify-content:center}
 .gal button{background-position:center;background-repeat:no-repeat;background-size:cover}
 .gal button.has-photo{position:relative}
@@ -104,7 +104,7 @@ footer a{color:#fff}
 .gal button{flex:0 0 calc(25% - 9px);aspect-ratio:4/3;padding:0;overflow:hidden;position:relative;grid-column:auto;grid-row:auto;min-height:0}
 .gal button:first-child{flex:0 0 calc(33.333% - 8px);aspect-ratio:4/3;min-height:0;grid-column:auto;grid-row:auto}
 .gal .brk{flex:0 0 100%;height:0}
-.gal button img{width:100%;height:100%;object-fit:cover;display:block;flex:0 0 100%;min-width:0;min-height:0}
+.gal button img{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:900px){.gal button{flex-basis:calc(33.333% - 8px)}.gal button:first-child{flex-basis:calc(50% - 6px)}}
 @media(max-width:600px){.gal button{flex-basis:calc(50% - 6px)}.gal button:first-child{flex-basis:100%}}
 #lb .pic{width:auto;max-width:98vw;aspect-ratio:auto;padding:0}
@@ -121,12 +121,6 @@ footer a{color:#fff}
 @media(max-width:760px){.hero #heroimg{max-width:50%;flex-basis:auto;align-self:center}}
 
 /* ---- v3 ---- */
-.about{grid-template-columns:1fr}
-.am{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,auto);gap:7px 9px;width:50%;margin:24px auto 0;justify-items:stretch;align-items:stretch}
-.am div{min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5px 4px;font-size:.72rem;line-height:1.15;border-radius:10px}
-.am svg{width:20px;height:20px;margin:0 auto 2px;flex:0 0 auto}
-@media(max-width:760px){.am{width:72%}}
-@media(max-width:560px){.am{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,auto);gap:6px}.am div{min-height:42px;padding:4px 2px;font-size:.68rem}.am svg{width:18px;height:18px}}
 .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;justify-content:start}
 .gal button{flex:none;width:auto;aspect-ratio:4/3}
 .gal button:first-child{grid-column:span 2;aspect-ratio:auto;height:100%;align-self:stretch}
@@ -136,8 +130,14 @@ footer a{color:#fff}
 @media(max-width:600px){.gal{grid-template-columns:repeat(2,1fr)}}
 #gprev{width:100%;height:300px;border:0;border-radius:var(--r);margin:10px 0}
 .bkp{background:var(--mist);border-radius:var(--r);padding:12px 14px;margin:10px 0;font-size:.9rem}.bkp b{font-size:1.3rem;color:var(--sea)}.bkp p{margin:8px 0 0;font-style:italic}
-.google-review-link{display:inline-block;margin:8px 0}.map-actions .btn{cursor:pointer}
-#google-rating:focus-visible,.google-review-link:focus-visible,#maplink:focus-visible{outline:3px solid #d9962b;outline-offset:3px}
+
+/* ---- v5: μικρότερα μεγέθη ---- */
+.gal{max-width:900px;gap:10px}
+.cal-wrap{max-width:900px;gap:12px}.mo{padding:10px}.mo h3{font-size:.95rem}.dg button{font-size:.72rem;border-radius:6px}
+#sum{max-width:900px}
+
+/* ---- v6: στοίχιση στο κέντρο ---- */
+.gal,.cal-wrap,#sum{margin-left:auto;margin-right:auto}
 </style>
 </head>
 <body>
@@ -166,15 +166,15 @@ footer a{color:#fff}
 <div class="sum" aria-live="polite" id="sum">Επίλεξε ημερομηνίες για να δεις το σύνολο.</div></section>
 
 <section id="reviews"><h2>Αξιολογήσεις επισκεπτών</h2>
-<div class="badges"><a id="google-rating" href="#">Google · Δες τις αξιολογήσεις ›</a><a id="booking-rating" href="#">Booking.com · Δες τις αξιολογήσεις ›</a></div>
+<div class="badges"><a id="google-rating" target="_blank" rel="noopener noreferrer" href="#">Google · Δες τις αξιολογήσεις ›</a><a id="booking-rating" target="_blank" rel="noopener noreferrer" href="#">Booking.com · Δες τις αξιολογήσεις ›</a></div>
 <!-- ΑΝΤΙΚΑΤΑΣΤΗΣΕ ΜΕ ΠΡΑΓΜΑΤΙΚΕΣ ΚΡΙΤΙΚΕΣ. Μην δημοσιεύεις κριτικές που δεν είναι αληθινές. -->
 <div class="rev" id="review-cards">
-<div class="rv"><div class="src">Google</div><p>Δες τις δημοσιευμένες αξιολογήσεις μας απευθείας στο Google.</p><a class="btn google-review-link" href="https://www.google.com/maps/place/GIANNS+HOME/@38.6295667,20.6421189,17z/data=!4m18!1m9!3m8!1s0x135db7f051350e4f:0xa258abdc5b841f52!2sGIANNS+HOME!8m2!3d38.6295667!4d20.6446938!9m1!1b1!16s%2Fg%2F11m6rnn21n!3m7!1s0x135db7f051350e4f:0xa258abdc5b841f52!8m2!3d38.6295667!4d20.6446938!9m1!1b1!16s%2Fg%2F11m6rnn21n?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D">Google · Προβολή αξιολόγησης και κριτικών</a></div>
-<div class="rv"><div class="src">Booking.com</div><p>Δες τις αξιολογήσεις του καταλύματος απευθείας στο Booking.com.</p><div id="bkprev"></div><a id="booking-link" target="_blank" rel="noopener noreferrer" href="#">Προβολή αξιολογήσεων Booking.com</a></div>
+<div class="rv"><div class="src">Google</div><p>Δες τις δημοσιευμένες αξιολογήσεις μας απευθείας στο Google.</p><div id="gkprev"></div><a id="google-link" href="#" target="_blank" rel="noopener noreferrer" class="btn">Διάβασε τις αξιολογήσεις μας στο Google</a></div>
+<div class="rv"><div class="src">Booking.com</div><p>Δες τις αξιολογήσεις του καταλύματος απευθείας στο Booking.com.</p><div id="bkprev"></div><a class="btn" id="booking-link" target="_blank" rel="noopener noreferrer" href="#">Διάβασε τις αξιολογήσεις μας στο Booking.com</a></div>
 </div></section>
 
 <section id="location"><h2>Τοποθεσία</h2>
-<div class="map" id="map"><iframe id="mapframe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Προεπισκόπηση τοποθεσίας στο Google Maps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3116.8397846462512!2d20.64211887578719!3d38.629566671782364!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x135db7f051350e4f%3A0xa258abdc5b841f52!2sGIANNS%20HOME!5e0!3m2!1sel!2sgr!4v1797171448923!5m2!1sel!2sgr"></iframe><div class="map-actions"><a class="btn" id="maplink" href="https://maps.app.goo.gl/m3c8LoLYa8eZApnS7">Άνοιγμα στο Google Maps</a></div></div>
+<div class="map" id="map"><iframe id="mapframe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Προεπισκόπηση τοποθεσίας στο Google Maps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3116.8397846462512!2d20.64211887578719!3d38.629566671782364!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x135db7f051350e4f%3A0xa258abdc5b841f52!2sGIANNS%20HOME!5e0!3m2!1sel!2sgr!4v1797171448923!5m2!1sel!2sgr"></iframe><div class="map-actions"><a class="btn" id="maplink" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/m3c8LoLYa8eZApnS7">Άνοιγμα στο Google Maps</a></div></div>
 <div><ul class="near"><li>Φούρνος<span>&lt; 5 χλμ</span></li><li>Εστιατόρια<span>&lt; 5 χλμ</span></li><li>Καφέ<span>&lt; 5 χλμ</span></li><li>Σούπερ μάρκετ<span>&lt; 5 χλμ</span></li><li>Φαρμακείο<span>&lt; 5 χλμ</span></li></ul><h3 style="margin-top:20px;font-size:1.1rem">Παραλίες</h3><div class="beaches" id="bch"></div><p><b>Το κέντρο της πόλης απέχει μόλις 30 λεπτά.</b></p></div></section>
 
 <section id="contact"><h2>Επικοινωνία</h2>
@@ -213,20 +213,21 @@ const BOOKED = []; // κλεισμένες (από,έως)
 const WEB3_KEY = "afb63423-44c6-4ae7-bc60-fe809a5ffc09"; // ΠΡΟΤΙΜΗΣΗ: βάλε εδώ το Access Key του web3forms.com (δωρεάν, χωρίς επιβεβαίωση). Αν μείνει κενό, χρησιμοποιείται το FormSubmit.
 let FORM_ENDPOINT = "https://formsubmit.co/ajax/skliroslefteris3@gmail.com"; // Στέλνει τα αιτήματα στο email σου. Την πρώτη φορά το FormSubmit θα σου στείλει email επιβεβαίωσης: πάτησε το link. Αν αποτύχει, ανοίγει το email του πελάτη με το αίτημα έτοιμο.
 const OWNER_EMAIL = "skliroslefteris3@gmail.com";
-const MAP_EMBED = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3116.8397846462512!2d20.64211887578719!3d38.629566671782364!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x135db7f051350e4f%3A0xa258abdc5b841f52!2sGIANNS%20HOME!5e0!3m2!1sel!2sgr!4v1797430551046!5m2!1sel!2sgr"; // Google Maps embed του GIANNS HOME
-const MAP_LINK = "https://www.google.com/maps/place/GIANNS+HOME/@38.6295667,20.6421189,17z/data=!4m18!1m9!3m8!1s0x135db7f051350e4f:0xa258abdc5b841f52!2sGIANNS+HOME!8m2!3d38.6295667!4d20.6446938!9m1!1b1!16s%2Fg%2F11m6rnn21n!3m7!1s0x135db7f051350e4f:0xa258abdc5b841f52!8m2!3d38.6295667!4d20.6446938!9m1!1b1!16s%2Fg%2F11m6rnn21n?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D"; // Σύνδεσμος ακριβούς σημείου που έστειλε ο ιδιοκτήτης.
+const MAP_EMBED = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3116.8397846462512!2d20.64211887578719!3d38.629566671782364!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x135db7f051350e4f%3A0xa258abdc5b841f52!2sGIANNS%20HOME!5e0!3m2!1sel!2sgr!4v1797171448923!5m2!1sel!2sgr"; // Google Maps embed του GIANNS HOME
+const MAP_LINK = "https://maps.app.goo.gl/m3c8LoLYa8eZApnS7"; // Σύνδεσμος ακριβούς σημείου που έστειλε ο ιδιοκτήτης.
+const GOOGLE_PREVIEW = {score:"", label:"", count:"", quotes:[]}; // προεπισκόπηση Google: π.χ. {score:"5,0", label:"", count:"12", quotes:["Το κείμενο της αξιολόγησης"]} — μόνο πραγματικά στοιχεία
 const BOOKING_PREVIEW = {score:"", label:"", count:"", quotes:[]}; // προεπισκόπηση Booking: π.χ. {score:"9,2", label:"Εξαιρετικό", count:"48", quotes:["Σύντομο σχόλιο επισκέπτη"]} — μόνο πραγματικά στοιχεία
-const GOOGLE_REVIEWS_URL = "https://www.google.com/maps/place/GIANNS+HOME/@38.6295667,20.6421189,17z/data=!4m18!1m9!3m8!1s0x135db7f051350e4f:0xa258abdc5b841f52!2sGIANNS+HOME!8m2!3d38.6295667!4d20.6446938!9m1!1b1!16s%2Fg%2F11m6rnn21n!3m7!1s0x135db7f051350e4f:0xa258abdc5b841f52!8m2!3d38.6295667!4d20.6446938!9m1!1b1!16s%2Fg%2F11m6rnn21n?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D"; // Σύνδεσμος Google που έδωσε ο ιδιοκτήτης.
+const GOOGLE_REVIEWS_URL = "https://maps.app.goo.gl/48EdcnmgSBFSAYzi8"; // Σύνδεσμος Google που έδωσε ο ιδιοκτήτης.
 const BOOKING_REVIEWS_URL = "https://www.booking.com/searchresults.html?ss=GIANNS+HOME"; // Πρόσθεσε εδώ τον σύνδεσμο του καταλύματος/αξιολογήσεων Booking.com.
 // Οι πρώτες τρεις φωτογραφίες χρησιμοποιούν τις διευθύνσεις που δόθηκαν. Συμπλήρωσε τις υπόλοιπες όταν έχεις τις αντίστοιχες φωτογραφίες.
 const PHOTOS = [   // url = φωτογραφία, t = λεζάντα (άφησέ την κενή αν δεν θες λεζάντα)
  {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029053.jpg?k=657fc15eaf0bfe4533038b471500859ad6a54e8ce8e7d0eb16a37d3e4e629efa&o=",t:"Σαλόνι"},
  {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477027311.jpg?k=62681ca127a08448ca68219771f6063fb86f0df22a1cb8e10e0f528f21e62403&o=",t:""},
  {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029093.jpg?k=844fb041be6b96a8de9e6172990fe7fa43be8ecc2591579b507a6cb04fbcdd6e&o=",t:""},
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029053.jpg?k=657fc15eaf0bfe4533038b471500859ad6a54e8ce8e7d0eb16a37d3e4e629efa&o=",t:""},
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029053.jpg?k=657fc15eaf0bfe4533038b471500859ad6a54e8ce8e7d0eb16a37d3e4e629efa&o=",t:""},
  {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477028985.jpg?k=5e4024a3fff859fe8f4ffcbd8d2cbed79eb2360bb42bbb7554985fac62ad951b&o=",t:""},
  {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477028990.jpg?k=c08b8b5614dd1ef30c3c1b21071a5b51708344d32d192c6ffbad176b12220762&o=",t:""},
- {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029045.jpg?k=a9cccc6fd1489aa0dc14aef11cccb89b997528000328424cb92b64b48111e3a5&o=",t:""},
- {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029136.jpg?k=8990d9ff985afb171333c80dce47c64b91fa3f431336fefc1a90b643b741c80e&o=",t:""},
  {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029004.jpg?k=927096d9f761dc3f10c0e90ebb91299f2a4d869c8b2f953337a3fd88a4ca775a&o=",t:""},
  {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029148.jpg?k=5bd3cfa0ecd4b478b29ce4b759e7f3f0eb62ee8422f190ea7fc941a2a82f44ee&o=",t:""},
  {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477028995.jpg?k=3d942fc4d8d32a60e2a7a7b1b97a32a73cbe614f74495458e74f0e3f3ad93365&o=",t:""},
@@ -237,9 +238,6 @@ const PHOTOS = [   // url = φωτογραφία, t = λεζάντα (άφησέ
  {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029084.jpg?k=a62ad154529e22d814daa3a8421655f4b8f4c8c5811a32d12a2b69ced634ee9a&o=",t:""},
  {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029102.jpg?k=d285acb9c132da6556ecf39ba843ff591120b573168b9e961024e8fe8be235b8&o=",t:""},
  {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029115.jpg?k=d50e503e68403582afc430a72ab8f9b748870d2aac5a905193d8ea693357f62e&o=",t:""},
- {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029115.jpg?k=d50e503e68403582afc430a72ab8f9b748870d2aac5a905193d8ea693357f62e&o=",t:""},
- {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029143.jpg?k=a63c319becb37b1af60724f162f2b0397ff62be66a1a5096e0f3aff88d9f36b7&o=",t:""},
- {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029143.jpg?k=a63c319becb37b1af60724f162f2b0397ff62be66a1a5096e0f3aff88d9f36b7&o=",t:""},
  {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029174.jpg?k=0eee0ae76058f90f317a7eee87c673be81a20202cc52a4e52b6ff1a82f5b4a75&o=",t:""}
 ];
 /* Παροχές: εικονίδιο (SVG paths) + μία λέξη */
@@ -293,22 +291,18 @@ $("#am").innerHTML=AM.map(a=>`<div><svg viewBox="0 0 24 24" aria-hidden="true">$
 if(MAP_EMBED){const mf=$("#mapframe");if(mf)mf.src=MAP_EMBED;}
 const ml=$("#maplink"); if(ml) ml.href=MAP_LINK;
 {const g=$("#google-rating"),bk=$("#booking-rating"),bl=$("#booking-link");if(g)g.href=GOOGLE_REVIEWS_URL;if(bk)bk.href=BOOKING_REVIEWS_URL;if(bl)bl.href=BOOKING_REVIEWS_URL}
-{const gp=$("#gprev");if(gp&&MAP_EMBED)gp.src=MAP_EMBED;const bp=$("#bkprev");if(bp&&BOOKING_PREVIEW.score){const d=document.createElement("div");d.className="bkp";const b=document.createElement("b");b.textContent=BOOKING_PREVIEW.score;d.appendChild(b);d.appendChild(document.createTextNode(" "+BOOKING_PREVIEW.label+(BOOKING_PREVIEW.count?" · "+BOOKING_PREVIEW.count+" αξιολογήσεις":"")));(BOOKING_PREVIEW.quotes||[]).slice(0,3).forEach(q=>{const p=document.createElement("p");p.textContent="“"+q+"”";d.appendChild(p)});bp.appendChild(d)}}
-const reviewLinks=[];
-if(GOOGLE_REVIEWS_URL) reviewLinks.push(`<a class="btn" target="_blank" rel="noopener noreferrer" href="${GOOGLE_REVIEWS_URL}">Διάβασε τις αξιολογήσεις μας στο Google</a>`);
-if(BOOKING_REVIEWS_URL) reviewLinks.push(`<a class="btn" target="_blank" rel="noopener noreferrer" href="${BOOKING_REVIEWS_URL}">Διάβασε τις αξιολογήσεις μας στο Booking.com</a>`);
-if(reviewLinks.length){const rb=document.createElement("div");rb.className="contact";rb.style.marginTop="18px";rb.innerHTML=reviewLinks.join("");$("#reviews").appendChild(rb);}
+const mkPrev=(el,c)=>{if(!el||!c||!(c.score||(c.quotes&&c.quotes.length)))return;const d=document.createElement("div");d.className="bkp";if(c.score){const b=document.createElement("b");b.textContent=c.score;d.appendChild(b);d.appendChild(document.createTextNode(" "+(c.label||"")+(c.count?" · "+c.count+" αξιολογήσεις":"")))}(c.quotes||[]).slice(0,3).forEach(q=>{const p=document.createElement("p");p.textContent="“"+q+"”";d.appendChild(p)});el.appendChild(d)};
+mkPrev($("#gkprev"),GOOGLE_PREVIEW);mkPrev($("#bkprev"),BOOKING_PREVIEW);
+{const gl=$("#google-link");if(gl)gl.href=GOOGLE_REVIEWS_URL}
 
 /* Gallery + lightbox */
 const bg=p=>p.url?`url("${p.url}") center/cover`:"linear-gradient(135deg,#d5e0de,#b3c7c4)";
 const hiRes=u=>u.replace("/max1024x768/","/max1280x900/");
-$("#gal").innerHTML=PHOTOS.map((p,i)=>`<button type="button" data-i="${i}" data-caption="${p.t}" class="${p.url?'has-photo':''}" ${p.url?'':`style="background:${bg(p)}"`} aria-label="Φωτογραφία ${i+1}${p.t?' – '+p.t:''}">${p.url?`<img src="${p.url}" alt="${p.t||'Φωτογραφία '+(i+1)}" loading="${i===5||i===6?'eager':'lazy'}" fetchpriority="${i===5||i===6?'high':'auto'}" decoding="async" referrerpolicy="no-referrer">`:""}</button>${i===0?'<span class="brk"></span>':''}`).join("");
-// Οι φωτογραφίες 6 και 7 φορτώνονται αμέσως και χωρίς referrer, ώστε να μην
-// επηρεάζονται από lazy-loading ή περιορισμούς hotlink του εξωτερικού host.
-[5,6].forEach(i=>{const img=document.querySelector(`#gal button[data-i="${i}"] img`);if(img){img.loading="eager";img.fetchPriority="high";img.referrerPolicy="no-referrer";img.src=PHOTOS[i].url;}});
+$("#gal").innerHTML=PHOTOS.map((p,i)=>`<button type="button" data-i="${i}" data-caption="${p.t}" class="${p.url?'has-photo':''}" ${p.url?'':`style="background:${bg(p)}"`} aria-label="Φωτογραφία ${i+1}${p.t?' – '+p.t:''}">${p.url?`<img src="${p.url}" alt="${p.t||'Φωτογραφία '+(i+1)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:""}</button>${i===0?'<span class="brk"></span>':''}`).join("");
+document.querySelectorAll("#gal img").forEach(im=>im.addEventListener("error",()=>{const i=+im.closest("button").dataset.i,p=PHOTOS[i],st=+(im.dataset.st||0);if(st===0){im.dataset.st=1;p.url=p.url.replace("/max1024x768/","/max500/");im.src=p.url}else if(st===1){im.dataset.st=2;p.url=p.url.replace("/max500/","/square200/");im.src=p.url}else if(st===2&&i>0){im.dataset.st=3;p.url=PHOTOS[i-1].url;im.src=p.url}}));
 {const hi=$("#heroimg");if(hi){if(PHOTOS[0]&&PHOTOS[0].url){hi.src=PHOTOS[0].url;hi.alt=PHOTOS[0].t}else hi.remove()}}
 let cur=0;const lb=$("#lb"),lbp=$("#lbp");
-function show(i){cur=(i+PHOTOS.length)%PHOTOS.length;const p=PHOTOS[cur];lbp.style.background="";lbp.innerHTML="";if(p.url){const im=new Image();im.alt=p.t;im.decoding="async";im.referrerPolicy="no-referrer";im.onerror=()=>{im.onerror=null;im.src=p.url};im.src=hiRes(p.url);lbp.appendChild(im)}else{lbp.style.background="linear-gradient(135deg,#d5e0de,#b3c7c4)";lbp.style.padding="40px";lbp.textContent=p.t}}
+function show(i){cur=(i+PHOTOS.length)%PHOTOS.length;const p=PHOTOS[cur];lbp.style.background="";lbp.innerHTML="";if(p.url){const im=new Image();im.alt=p.t;im.decoding="async";im.onerror=()=>{im.onerror=null;im.src=p.url};im.src=hiRes(p.url);lbp.appendChild(im)}else{lbp.style.background="linear-gradient(135deg,#d5e0de,#b3c7c4)";lbp.style.padding="40px";lbp.textContent=p.t}}
 $("#gal").onclick=e=>{const b=e.target.closest("button[data-i]");if(b){show(+b.dataset.i);lb.classList.add("on");$("#cl").focus()}};
 $("#pv").onclick=()=>show(cur-1);$("#nx").onclick=()=>show(cur+1);$("#cl").onclick=()=>lb.classList.remove("on");
 document.addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return;if(e.key==="Escape")lb.classList.remove("on");if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)});
