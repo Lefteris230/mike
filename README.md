@@ -152,7 +152,7 @@ footer a{color:#fff}
 </style>
 </head>
 <body>
-<header><b id="hn">Το Σπίτι στο Βουνό</b><nav><a href="#about">Το σπίτι</a><a href="#gallery">Φωτογραφίες</a><a href="#avail">Τιμές</a><a href="#reviews">Κριτικές</a><a href="#location">Τοποθεσία</a><a class="btn" data-book href="#avail">Κράτηση</a></nav></header>
+<header><b id="hn">Gianns Home</b><nav><a href="#about">Το σπίτι</a><a href="#gallery">Φωτογραφίες</a><a href="#avail">Τιμές</a><a href="#reviews">Κριτικές</a><a href="#location">Τοποθεσία</a><a class="btn" data-book href="#avail">Κράτηση</a></nav></header>
 
 <div style="background:var(--card)"><section class="hero" aria-label="Εισαγωγή">
 <img id="heroimg" alt="Το σπίτι" decoding="async">
