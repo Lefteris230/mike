@@ -186,7 +186,7 @@ footer a{color:#fff}
 
 <section id="location"><h2>Τοποθεσία</h2>
 <div class="map" id="map"><iframe id="mapframe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Προεπισκόπηση τοποθεσίας στο Google Maps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3116.8397846462512!2d20.64211887578719!3d38.629566671782364!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x135db7f051350e4f%3A0xa258abdc5b841f52!2sGIANNS%20HOME!5e0!3m2!1sel!2sgr!4v1797171448923!5m2!1sel!2sgr"></iframe><div class="map-actions"><a class="btn" id="maplink" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/m3c8LoLYa8eZApnS7">Άνοιγμα στο Google Maps</a></div></div>
-<div><ul class="near"><li>Φούρνος<span>&lt; 5 χλμ</span></li><li>Εστιατόρια<span>&lt; 5 χλμ</span></li><li>Καφέ<span>&lt; 5 χλμ</span></li><li>Σούπερ μάρκετ<span>&lt; 5 χλμ</span></li><li>Φαρμακείο<span>&lt; 5 χλμ</span></li></ul><h3 style="margin-top:20px;font-size:1.1rem">Παραλίες</h3><div class="beaches" id="bch"></div><p><b>Το κέντρο της πόλης απέχει μόλις 30 λεπτά.</b></p></div></section>
+<div><ul class="near"><li>Φούρνος<span>&lt; 0,5 χλμ</span></li><li>Εστιατόρια<span>&lt; 0,5 χλμ</span></li><li>Καφέ<span>&lt; 0,5 χλμ</span></li><li>Σούπερ μάρκετ<span>&lt; 0,5 χλμ</span></li><li>Φαρμακείο<span>&lt; 0,5 χλμ</span></li></ul><h3 style="margin-top:20px;font-size:1.1rem">Παραλίες</h3><div class="beaches" id="bch"></div><p><b>Το κέντρο της πόλης απέχει μόλις 30 λεπτά.</b></p></div></section>
 
 <section id="contact"><h2>Επικοινωνία</h2>
 <div class="contact" id="ct"></div>
