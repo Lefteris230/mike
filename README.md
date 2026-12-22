@@ -234,7 +234,7 @@ const PHOTOS = [   // url = φωτογραφία, t = λεζάντα (άφησέ
  {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029053.jpg?k=657fc15eaf0bfe4533038b471500859ad6a54e8ce8e7d0eb16a37d3e4e629efa&o=",t:"Σαλόνι"},
  {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477027311.jpg?k=62681ca127a08448ca68219771f6063fb86f0df22a1cb8e10e0f528f21e62403&o=",t:"Καναπές"},
  {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029093.jpg?k=844fb041be6b96a8de9e6172990fe7fa43be8ecc2591579b507a6cb04fbcdd6e&o=",t:"Αυλή"},
- url:"https://q-xx.bstatic.com/xdata/images/hotel/square200/477029045.jpg?k=a9cccc6fd1489aa0dc14aef11cccb89b997528000328424cb92b64b48111e3a5&o=",t:"Τραπέζι"},
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/square200/477029045.jpg?k=a9cccc6fd1489aa0dc14aef11cccb89b997528000328424cb92b64b48111e3a5&o=",t:"Τραπέζι"},
  {url:"https://q-xx.bstatic.com/xdata/images/hotel/square200/477029136.jpg?k=8990d9ff985afb171333c80dce47c64b91fa3f431336fefc1a90b643b741c80e&o=",t:"Καρέκλα"},
  {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477028985.jpg?k=5e4024a3fff859fe8f4ffcbd8d2cbed79eb2360bb42bbb7554985fac62ad951b&o=",t:"Κρεβατοκάμαρα 1"},
  {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477028990.jpg?k=c08b8b5614dd1ef30c3c1b21071a5b51708344d32d192c6ffbad176b12220762&o=",t:"Κρεβατοκάμαρα 2"},
