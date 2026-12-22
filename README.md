@@ -173,7 +173,8 @@ footer a{color:#fff}
 <section id="avail"><h2>Διαθεσιμότητα και τιμές</h2>
 <p class="legend">Οι τιμές περιλαμβάνουν δημοτικό φόρο και περιβαλλοντικό τέλος.</p>
 <div class="cal-wrap" id="cal"></div>
-</section>
+<div style="display:grid;gap:4px;font-weight:600;font-size:.9rem;max-width:420px;margin-top:16px"><label for="rc">Έχετε μείνει ξανά; Γράψτε το μέιλ σας και κερδίστε επιπλέον -5%</label><div class="rcrow"><input id="rc" type="email" autocomplete="off" maxlength="120"><button type="button" id="rcb">check</button></div><span id="rcs" role="status"></span><span id="rcm"></span></div>
+<div class="sum" aria-live="polite" id="sum">Επίλεξε ημερομηνίες για να δεις το σύνολο.</div></section>
 
 <section id="reviews"><h2>Αξιολογήσεις επισκεπτών</h2>
 <div class="badges"><a id="google-rating" target="_blank" rel="noopener noreferrer" href="#">Google · Δες τις αξιολογήσεις ›</a><a id="booking-rating" target="_blank" rel="noopener noreferrer" href="#">Booking.com · Δες τις αξιολογήσεις ›</a></div>
