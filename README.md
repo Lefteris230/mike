@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.web3forms.com https://formsubmit.co https://raw.githubusercontent.com https://docs.google.com; frame-src https://www.google.com https://maps.google.com; form-action 'self'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Το Σπίτι στο Βουνό – Διακοπές με θέα το βουνό κοντά στη θάλασσα</title>
+<title>Gianns Home – Διακοπές με θέα το βουνό κοντά στη θάλασσα</title>
 <meta name="description" content="Γραφικό σπίτι με θέα το βουνό, κοντά σε παραλίες, εστιατόρια, φαρμακείο, σούπερ μάρκετ και καφέ. 30 λεπτά από το κέντρο. Κλείσε απευθείας με 10% έκπτωση.">
 <meta property="og:title" content="Το Σπίτι στο Βουνό"><meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
