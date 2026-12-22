@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Gianns Home – Διακοπές με θέα το βουνό κοντά στη θάλασσα</title>
 <meta name="description" content="Γραφικό σπίτι με θέα το βουνό, κοντά σε παραλίες, εστιατόρια, φαρμακείο, σούπερ μάρκετ και καφέ. 30 λεπτά από το κέντρο. Κλείσε απευθείας με 10% έκπτωση.">
-<meta property="og:title" content="Το Σπίτι στο Βουνό"><meta property="og:type" content="website">
+<meta property="og:title" content="Gianns Home"><meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Το Σπίτι στο Βουνό","email":"skliroslefteris3@gmail.com","priceRange":"$80-$140"}</script>
@@ -156,7 +156,7 @@ footer a{color:#fff}
 
 <div style="background:var(--card)"><section class="hero" aria-label="Εισαγωγή">
 <img id="heroimg" alt="Το σπίτι" decoding="async">
-<div class="in"><h1 id="h1">Το Σπίτι στο Βουνό</h1><p>Ξύπνα με θέα στο βουνό, και πέσε στη θάλασσα σε λίγα λεπτά.</p><a class="btn" href="#avail">Δες διαθεσιμότητα</a></div>
+<div class="in"><h1 id="h1">Gianns Home</h1><p>Ξύπνα με θέα στο βουνό, και πέσε στη θάλασσα σε λίγα λεπτά.</p><a class="btn" href="#avail">Δες διαθεσιμότητα</a></div>
 </section></div>
 <div class="offer">Κλείσε απευθείας από αυτό το site και κέρδισε <b>10% έκπτωση</b>  <a class="btn" data-book href="#avail" style="background:#fff;color:var(--pine);margin:6px 0 0 14px">Άμεση κράτηση −10%</a></div>
 
