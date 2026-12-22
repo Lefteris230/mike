@@ -249,7 +249,7 @@ const PHOTOS = [   // url = φωτογραφία, t = λεζάντα (άφησέ
  {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029102.jpg?k=d285acb9c132da6556ecf39ba843ff591120b573168b9e961024e8fe8be235b8&o=",t:"Μπάνιο"},
  {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029115.jpg?k=d50e503e68403582afc430a72ab8f9b748870d2aac5a905193d8ea693357f62e&o=",t:"Σαλόνι"},
  {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029174.jpg?k=0eee0ae76058f90f317a7eee87c673be81a20202cc52a4e52b6ff1a82f5b4a75&o=",t:"Κρεβατοκάμαρα 2"}
-];97978699383067c2a42f845e1dabd8c04c538d1d8c578da03fbf2fc8489d8f19&o
+];
 /* Παροχές: εικονίδιο (SVG paths) + μία λέξη */
 const AM = [
  ["Wi-Fi",'<path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1"/>'],
