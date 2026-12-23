@@ -9,7 +9,7 @@
 <meta property="og:title" content="Gianns Home"><meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Το Σπίτι στο Βουνό","email":"skliroslefteris3@gmail.com","priceRange":"$80-$140"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Gianns Home","email":"skliroslefteris3@gmail.com","priceRange":"$80-$140"}</script>
 <style>
 :root{--bg:#f8f9f8;--ink:#2b3a36;--muted:#6b7b76;--pine:#52716a;--mist:#eef2f1;--sea:#538892;--sea2:#46777f;--card:#fff;--line:#e2e8e6;--r:14px;box-sizing:border-box}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c19;--ink:#e8f0ee;--muted:#9bb2ac;--pine:#0a1411;--mist:#16292a;--sea:#3fb4c6;--sea2:#2f95a6;--card:#162622;--line:#27403a}}
