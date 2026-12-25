@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="el">
 <head>
 <meta charset="utf-8">
@@ -9,7 +10,7 @@
 <meta property="og:title" content="Gianns Home"><meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Gianns Home","email":"skliroslefteris3@gmail.com","priceRange":"€80-€140"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Gianns Home","email":"skliroslefteris3@gmail.com","priceRange":"60€-140€"}</script>
 <style>
 :root{--bg:#f8f9f8;--ink:#2b3a36;--muted:#6b7b76;--pine:#52716a;--mist:#eef2f1;--sea:#538892;--sea2:#46777f;--card:#fff;--line:#e2e8e6;--r:14px;box-sizing:border-box}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c19;--ink:#e8f0ee;--muted:#9bb2ac;--pine:#0a1411;--mist:#16292a;--sea:#3fb4c6;--sea2:#2f95a6;--card:#162622;--line:#27403a}}
@@ -149,10 +150,20 @@ footer a{color:#fff}
 .gal button{border-width:2px;position:relative}
 .gal button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .gal button:first-child{height:auto;aspect-ratio:auto;align-self:stretch}
+
+/* ---- επιλογή καταλύματος ---- */
+[hidden]{display:none!important}
+.hsw{position:relative}
+#hbtn{display:flex;align-items:center;gap:8px;background:none;border:0;color:#fff;padding:4px 0;cursor:pointer;font:inherit}
+#hbtn i{font-style:normal;transition:transform .2s}#hbtn[aria-expanded="true"] i{transform:rotate(180deg)}
+#hmenu{position:absolute;top:calc(100% + 12px);left:0;min-width:210px;background:#6b8b84;background:color-mix(in srgb,var(--pine) 82%,#fff);border-radius:0 0 var(--r) var(--r);box-shadow:0 14px 30px #0004;overflow:hidden}
+#hmenu button{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;padding:14px 18px;cursor:pointer;font:600 1rem Manrope,sans-serif}
+#hmenu button:hover{background:#ffffff22}#hmenu button[aria-current="true"]{background:#ffffff33;font-weight:800}
+.nophoto{grid-column:1/-1;text-align:center;background:var(--mist);border-radius:var(--r);padding:40px 16px;margin:0}
 </style>
 </head>
 <body>
-<header><b id="hn">Gianns Home</b><nav><a href="#about">Το σπίτι</a><a href="#gallery">Φωτογραφίες</a><a href="#avail">Τιμές</a><a href="#reviews">Κριτικές</a><a href="#location">Τοποθεσία</a><a class="btn" data-book href="#avail">Κράτηση</a></nav></header>
+<header><div class="hsw"><button type="button" id="hbtn" aria-expanded="false" aria-controls="hmenu"><b id="hn">Gianns Home</b><i aria-hidden="true">▾</i></button><div id="hmenu" hidden><button type="button" data-h="1">Gianns Home</button><button type="button" data-h="2">Gianns Home 2</button></div></div><nav><a href="#about">Το σπίτι</a><a href="#gallery">Φωτογραφίες</a><a href="#avail">Τιμές</a><a href="#reviews">Κριτικές</a><a href="#location">Τοποθεσία</a><a class="btn" data-book href="#avail">Κράτηση</a></nav></header>
 
 <div style="background:var(--card)"><section class="hero" aria-label="Εισαγωγή">
 <img id="heroimg" alt="Το σπίτι" decoding="async">
@@ -163,7 +174,7 @@ footer a{color:#fff}
 <section id="about" class="about">
 <div><h2>Ένα ήσυχο σπίτι ανάμεσα σε βουνό και θάλασσα</h2>
 <p>Γραφικό σπίτι με θέα στο βουνό, ιδανικό για όσους θέλουν ηρεμία χωρίς να απομακρυνθούν από τα πάντα. Κοντά του θα βρεις παραλίες, εστιατόρια, καφέ, σούπερ μάρκετ και φαρμακείο. Το κέντρο της πόλης απέχει 30 λεπτά με το αυτοκίνητο.</p>
-<div class="facts"><span>[4] άτομα</span><span>[2] υπνοδωμάτια</span><span>[1] μπάνιο</span><span>Θέα βουνό</span><span>30' από το κέντρο της πόλης</span></div></div>
+<div class="facts" id="facts"><span>Έως 4 άτομα</span><span>Θέα βουνό</span><span>30' από το κέντρο</span></div></div>
 <div class="am" id="am"></div>
 </section>
 
@@ -186,7 +197,7 @@ footer a{color:#fff}
 
 <section id="location"><h2>Τοποθεσία</h2>
 <div class="map" id="map"><iframe id="mapframe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Προεπισκόπηση τοποθεσίας στο Google Maps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3116.8397846462512!2d20.64211887578719!3d38.629566671782364!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x135db7f051350e4f%3A0xa258abdc5b841f52!2sGIANNS%20HOME!5e0!3m2!1sel!2sgr!4v1797171448923!5m2!1sel!2sgr"></iframe><div class="map-actions"><a class="btn" id="maplink" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/m3c8LoLYa8eZApnS7">Άνοιγμα στο Google Maps</a></div></div>
-<div><ul class="near"><li>Φούρνος<span>&lt; 0,5 χλμ</span></li><li>Εστιατόρια<span>&lt; 0,5 χλμ</span></li><li>Καφέ<span>&lt; 0,5 χλμ</span></li><li>Σούπερ μάρκετ<span>&lt; 0,5 χλμ</span></li><li>Φαρμακείο<span>&lt; 0,5 χλμ</span></li></ul><h3 style="margin-top:20px;font-size:1.1rem">Παραλίες</h3><div class="beaches" id="bch"></div><p><b>Το κέντρο της πόλης απέχει μόλις 30 λεπτά.</b></p></div></section>
+<div><ul class="near"><li>Φούρνος<span>&lt; 5 χλμ</span></li><li>Εστιατόρια<span>&lt; 5 χλμ</span></li><li>Καφέ<span>&lt; 5 χλμ</span></li><li>Σούπερ μάρκετ<span>&lt; 5 χλμ</span></li><li>Φαρμακείο<span>&lt; 5 χλμ</span></li></ul><h3 style="margin-top:20px;font-size:1.1rem">Παραλίες</h3><div class="beaches" id="bch"></div><p><b>Το κέντρο της πόλης απέχει μόλις 30 λεπτά.</b></p></div></section>
 
 <section id="contact"><h2>Επικοινωνία</h2>
 <div class="contact" id="ct"></div>
@@ -199,7 +210,7 @@ footer a{color:#fff}
 <label>Αριθμός ενηλίκων<select name="adults" id="gs"></select></label>
 <label>Αριθμός παιδιών<select name="children" id="kn"></select></label>
 <div class="full" id="kids" hidden><div id="ka" style="display:flex;flex-wrap:wrap;gap:12px"></div></div>
-<p class="legend full" style="margin:0">Μέγιστος αριθμός ατόμων: 4.</p>
+<p class="legend full" style="margin:0">Μέγιστος αριθμός ατόμων: <span id="maxp">4</span>.</p>
 <label>Άφιξη<input name="checkin" type="date" id="ci" min="2027-05-01" max="2027-10-30" required></label>
 <label>Αναχώρηση<input name="checkout" type="date" id="co" min="2027-05-01" max="2027-10-30" required><small id="coh" style="color:var(--sea);font-weight:600"></small></label>
 <label class="full">Σχόλιο<textarea name="message" rows="4" maxlength="1000"></textarea></label>
@@ -216,11 +227,12 @@ footer a{color:#fff}
 
 <script>
 /* ===== ΡΥΘΜΙΣΕΙΣ — ΕΠΕΞΕΡΓΑΣΙΑ ΕΔΩ ===== */
-const HOUSE = "Gianns Home";            // όνομα σπιτιού
+let MAX = 4;
+let HOUSE = "Gianns Home";            // όνομα σπιτιού
 const YEAR = 2027;                              // έτος σεζόν
 const DISCOUNT = 0.10;                          // 10% άμεση κράτηση
-const PRICES = {5:80,6:100,7:135,8:140,9:105,10:85}; // $ ανά βράδυ ανά μήνα
-const BOOKED = []; // κλεισμένες (από,έως)
+let PRICES = {5:80,6:100,7:135,8:140,9:105,10:85}; // € ανά βράδυ ανά μήνα
+let BOOKED = []; // κλεισμένες (από,έως)
 const WEB3_KEY = "afb63423-44c6-4ae7-bc60-fe809a5ffc09"; // ΠΡΟΤΙΜΗΣΗ: βάλε εδώ το Access Key του web3forms.com (δωρεάν, χωρίς επιβεβαίωση). Αν μείνει κενό, χρησιμοποιείται το FormSubmit.
 let FORM_ENDPOINT = "https://formsubmit.co/ajax/skliroslefteris3@gmail.com"; // Στέλνει τα αιτήματα στο email σου. Την πρώτη φορά το FormSubmit θα σου στείλει email επιβεβαίωσης: πάτησε το link. Αν αποτύχει, ανοίγει το email του πελάτη με το αίτημα έτοιμο.
 const OWNER_EMAIL = "skliroslefteris3@gmail.com";
@@ -231,22 +243,25 @@ const BOOKING_PREVIEW = {score:"", label:"", count:"", quotes:[]}; // προεπ
 const GOOGLE_REVIEWS_URL = "https://maps.app.goo.gl/48EdcnmgSBFSAYzi8"; // Σύνδεσμος Google που έδωσε ο ιδιοκτήτης.
 const BOOKING_REVIEWS_URL = "https://www.booking.com/searchresults.html?ss=GIANNS+HOME"; // Πρόσθεσε εδώ τον σύνδεσμο του καταλύματος/αξιολογήσεων Booking.com.
 // Οι πρώτες τρεις φωτογραφίες χρησιμοποιούν τις διευθύνσεις που δόθηκαν. Συμπλήρωσε τις υπόλοιπες όταν έχεις τις αντίστοιχες φωτογραφίες.
-const PHOTOS = [   // url = φωτογραφία, t = λεζάντα (άφησέ την κενή αν δεν θες λεζάντα)
- {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029053.jpg?k=657fc15eaf0bfe4533038b471500859ad6a54e8ce8e7d0eb16a37d3e4e629efa&o=",t:"Τραπεζαρία"},
- {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477027311.jpg?k=62681ca127a08448ca68219771f6063fb86f0df22a1cb8e10e0f528f21e62403&o=",t:"Σαλόνι"},
+let PHOTOS = [   // url = φωτογραφία, t = λεζάντα (άφησέ την κενή αν δεν θες λεζάντα)
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029053.jpg?k=657fc15eaf0bfe4533038b471500859ad6a54e8ce8e7d0eb16a37d3e4e629efa&o=",t:"Σαλόνι"},
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477027311.jpg?k=62681ca127a08448ca68219771f6063fb86f0df22a1cb8e10e0f528f21e62403&o=",t:"Καναπές"},
  {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029093.jpg?k=844fb041be6b96a8de9e6172990fe7fa43be8ecc2591579b507a6cb04fbcdd6e&o=",t:"Αυλή"},
- {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029136.jpg?k=8990d9ff985afb171333c80dce47c64b91fa3f431336fefc1a90b643b741c80e&o=",t:"Βεράντα"},
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029053.jpg?k=657fc15eaf0bfe4533038b471500859ad6a54e8ce8e7d0eb16a37d3e4e629efa&o=",t:"Τραπέζι"},
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029053.jpg?k=657fc15eaf0bfe4533038b471500859ad6a54e8ce8e7d0eb16a37d3e4e629efa&o=",t:"Καρέκλα"},
  {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477028985.jpg?k=5e4024a3fff859fe8f4ffcbd8d2cbed79eb2360bb42bbb7554985fac62ad951b&o=",t:"Κρεβατοκάμαρα 1"},
- {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029004.jpg?k=927096d9f761dc3f10c0e90ebb91299f2a4d869c8b2f953337a3fd88a4ca775a&o=",t:"Κρεβατοκάμαρα 1"},
- {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029061.jpg?k=32c2c6a192d7294d0df639fd81b7d76dade06fa95b0d24eb4a7ff1ede413743d&o=",t:"Κρεβατοκάμαρα 2"},
- {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029148.jpg?k=5bd3cfa0ecd4b478b29ce4b759e7f3f0eb62ee8422f190ea7fc941a2a82f44ee&o=",t:"Σαλόνι"},
- {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029045.jpg?k=a9cccc6fd1489aa0dc14aef11cccb89b997528000328424cb92b64b48111e3a5&o=",t:"Κουζίνα"},
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477028990.jpg?k=c08b8b5614dd1ef30c3c1b21071a5b51708344d32d192c6ffbad176b12220762&o=",t:"Κρεβατοκάμαρα 2"},
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029004.jpg?k=927096d9f761dc3f10c0e90ebb91299f2a4d869c8b2f953337a3fd88a4ca775a&o=",t:"Κρεβατοκάμαρα 3"},
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029148.jpg?k=5bd3cfa0ecd4b478b29ce4b759e7f3f0eb62ee8422f190ea7fc941a2a82f44ee&o=",t:"Σαλόνι 2"},
  {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477028995.jpg?k=3d942fc4d8d32a60e2a7a7b1b97a32a73cbe614f74495458e74f0e3f3ad93365&o=",t:"Κουζίνα"},
- {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029174.jpg?k=0eee0ae76058f90f317a7eee87c673be81a20202cc52a4e52b6ff1a82f5b4a75&o=",t:"Κρεβατοκάμαρα 2"},
- {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029070.jpg?k=f7cbfafaef0e03d454f4864475216af4ee1273f0eed519393a740340b1933870&o=",t:"Μπάνιο"},
- {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029084.jpg?k=a62ad154529e22d814daa3a8421655f4b8f4c8c5811a32d12a2b69ced634ee9a&o=",t:"Δρόμος"},
- {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029102.jpg?k=d285acb9c132da6556ecf39ba843ff591120b573168b9e961024e8fe8be235b8&o=",t:"Μπάνιο"},
- {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029115.jpg?k=d50e503e68403582afc430a72ab8f9b748870d2aac5a905193d8ea693357f62e&o=",t:"Σαλόνι"},
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029014.jpg?k=97978699383067c2a42f845e1dabd8c04c538d1d8c578da03fbf2fc8489d8f19&o=",t:"Μπάνιο"},
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029026.jpg?k=7782debaf219b581c8225318bf23d6cf66c79ba088bb3f3d18a803412e31ea37&o=",t:""},
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029061.jpg?k=32c2c6a192d7294d0df639fd81b7d76dade06fa95b0d24eb4a7ff1ede413743d&o=",t:""},
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029070.jpg?k=f7cbfafaef0e03d454f4864475216af4ee1273f0eed519393a740340b1933870&o=",t:""},
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029084.jpg?k=a62ad154529e22d814daa3a8421655f4b8f4c8c5811a32d12a2b69ced634ee9a&o=",t:""},
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029102.jpg?k=d285acb9c132da6556ecf39ba843ff591120b573168b9e961024e8fe8be235b8&o=",t:""},
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029115.jpg?k=d50e503e68403582afc430a72ab8f9b748870d2aac5a905193d8ea693357f62e&o=",t:""},
+ {url:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/477029174.jpg?k=0eee0ae76058f90f317a7eee87c673be81a20202cc52a4e52b6ff1a82f5b4a75&o=",t:""}
 ];
 /* Παροχές: εικονίδιο (SVG paths) + μία λέξη */
 const AM = [
@@ -266,10 +281,10 @@ const AM = [
  ["Σιδερώστρα",'<path d="M3 8h13a4 4 0 0 1 0 8H3zM7 16l-3 5M14 16l3 5"/>']
 ];
 const PHONE = "306900000000";                  // τηλέφωνο με κωδικό χώρας, χωρίς + (π.χ. 306912345678)
-const BEACHES = [["Ammouso",5],["Afteli",5],["Lagkadaki",4],["Agiofilli",5],["Vasiliki",5]]; // [όνομα, km] — άλλαξέ τα με τις πραγματικές κοντινές παραλίες
+const BEACHES = [["Ψαθόπυργος",3],["Ροδινή",2],["Μποζαΐτικα",4],["Βραχνέικα",5],["Καλόγρια",5]]; // [όνομα, χλμ] — άλλαξέ τα με τις πραγματικές κοντινές παραλίες
 const MAXD = 15;            // μέγιστες μέρες ανά κράτηση
 const LAST = "2027-10-30";  // τελευταία επιλέξιμη μέρα
-const TAX_PER_DAY = 0;      // έξτρα φόροι ανά μέρα σε $ (0 = συμπεριλαμβάνονται στην τιμή)
+const TAX_PER_DAY = 0;      // έξτρα φόροι ανά μέρα σε € (0 = συμπεριλαμβάνονται στην τιμή)
 const RETURNING_LIST_URL = "returning.txt"; // αρχείο στο ίδιο repository: μία γραμμή = SHA-256 hash του email πελάτη περσινής χρονιάς (βλ. εργαλείο hash-tool.html). Δεν αποθηκεύονται ανοιχτά emails.
 const RETURN_MIN_NIGHTS = 3;   // ελάχιστα βράδια για την έκπτωση 5%
 const RETURNING = [];        // λίστα πελατών: emails παλιών πελατών, π.χ. ["maria@gmail.com"] — 5% έξτρα για 7+ μέρες
@@ -282,14 +297,14 @@ const CT=[["Email",MOB?"mailto:"+OWNER_EMAIL:"https://mail.google.com/mail/?view
 const ico=c=>`<a class="ic" href="${c[1]}"${/^http/.test(c[1])?' target="_blank" rel="noopener noreferrer"':""} style="background:${c[2]}" aria-label="${c[0]}" title="${c[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[c[3]]}</svg></a>`;
 $("#ct").innerHTML=CT.map(ico).join("");
 $("#fab").innerHTML=[CT[3],CT[1],CT[0]].map(ico).join("");
-function formText(){const f=$("#f"),v=n=>((f.elements[n]&&f.elements[n].value)||"").trim(),ag=[...document.querySelectorAll("#ka select")].map(s=>s.value).join(", ");return ["Νέα Κράτηση","","Ονοματεπώνυμο: "+v("name"),"Email: "+v("email"),"Τηλέφωνο: "+v("phone"),"Εθνικότητα: "+v("nationality"),"Γλώσσα: "+v("language"),"Άφιξη: "+(v("checkin")||a||""),"Αναχώρηση: "+(v("checkout")||b||""),"Ενήλικες: "+v("adults"),"Παιδιά: "+v("children")+(ag?" (ηλικίες: "+ag+")":""),EST?"Εκτίμηση συνόλου: "+EST:"","","Σχόλιο: "+v("message")].join("\n")}
+function formText(){const f=$("#f"),v=n=>((f.elements[n]&&f.elements[n].value)||"").trim(),ag=[...document.querySelectorAll("#ka select")].map(s=>s.value).join(", ");return ["Νέα Κράτηση","","Κατάλυμα: "+HOUSE,"Ονοματεπώνυμο: "+v("name"),"Email: "+v("email"),"Τηλέφωνο: "+v("phone"),"Εθνικότητα: "+v("nationality"),"Γλώσσα: "+v("language"),"Άφιξη: "+(v("checkin")||a||""),"Αναχώρηση: "+(v("checkout")||b||""),"Ενήλικες: "+v("adults"),"Παιδιά: "+v("children")+(ag?" (ηλικίες: "+ag+")":""),EST?"Εκτίμηση συνόλου: "+EST:"","","Σχόλιο: "+v("message")].join("\n")}
 function openMail(e){e.preventDefault();const sub=encodeURIComponent("Νέα Κράτηση"),body=encodeURIComponent(formText());if(MOB)location.href="mailto:"+OWNER_EMAIL+"?subject="+sub+"&body="+body;else window.open("https://mail.google.com/mail/?view=cm&to="+OWNER_EMAIL+"&su="+sub+"&body="+body,"_blank","noopener,noreferrer")}
 document.querySelectorAll('a[aria-label="Email"]').forEach(x=>x.onclick=openMail);
 document.querySelectorAll("[data-book]").forEach(x=>x.onclick=e=>{e.preventDefault();const r=$("#avail").getBoundingClientRect(),inCal=r.top<innerHeight*.5&&r.bottom>innerHeight*.3;$(inCal?"#contact":"#avail").scrollIntoView({behavior:"smooth"})});
 $("#bch").innerHTML=BEACHES.map(b=>`<a class="bc" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b[0]+" παραλία")}">${b[0]}<small>${b[1]} χλμ</small></a>`).join("");
 const opts=(a,b)=>Array.from({length:b-a+1},(_,i)=>`<option>${a+i}</option>`).join("");
-function initG(){$("#gs").innerHTML=opts(1,4);$("#gs").value=2;$("#kn").innerHTML=opts(0,2);kidsRender()}
-function sync(){const ad=+$("#gs").value,kn=+$("#kn").value;$("#gs").innerHTML=opts(1,4-kn);$("#gs").value=ad;$("#kn").innerHTML=opts(0,4-ad);$("#kn").value=kn;kidsRender()}
+function initG(){$("#gs").innerHTML=opts(1,MAX);$("#gs").value=2;$("#kn").innerHTML=opts(0,2);kidsRender()}
+function sync(){const ad=+$("#gs").value,kn=+$("#kn").value;$("#gs").innerHTML=opts(1,MAX-kn);$("#gs").value=ad;$("#kn").innerHTML=opts(0,Math.min(2,MAX-ad));$("#kn").value=kn;kidsRender()}
 function kidsRender(){const n=+$("#kn").value;$("#kids").hidden=!n;$("#ka").innerHTML=Array.from({length:n},(_,i)=>`<label>Ηλικία παιδιού ${i+1}<select name="child_age_${i+1}">${opts(1,17)}</select></label>`).join("")}
 $("#gs").onchange=sync;$("#kn").onchange=sync;initG();
 const fmt=s=>new Date(s+"T00:00").toLocaleDateString("el-GR",{weekday:"short",day:"numeric",month:"long",year:"numeric"});
@@ -306,9 +321,13 @@ mkPrev($("#gkprev"),GOOGLE_PREVIEW);mkPrev($("#bkprev"),BOOKING_PREVIEW);
 /* Gallery + lightbox */
 const bg=p=>p.url?`url("${p.url}") center/cover`:"linear-gradient(135deg,#d5e0de,#b3c7c4)";
 const hiRes=u=>u.replace("/max1024x768/","/max1280x900/");
+function renderGallery(){
+if(!PHOTOS.length){$("#gal").innerHTML='<p class="nophoto">Οι φωτογραφίες θα προστεθούν σύντομα.</p>'}else{
 $("#gal").innerHTML=PHOTOS.map((p,i)=>`<button type="button" data-i="${i}" data-caption="${p.t}" class="${p.url?'has-photo':''}" ${p.url?'':`style="background:${bg(p)}"`} aria-label="Φωτογραφία ${i+1}${p.t?' – '+p.t:''}">${p.url?`<img src="${p.url}" alt="${p.t||'Φωτογραφία '+(i+1)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:""}</button>${i===0?'<span class="brk"></span>':''}`).join("");
 document.querySelectorAll("#gal img").forEach(im=>im.addEventListener("error",()=>{const i=+im.closest("button").dataset.i,p=PHOTOS[i],st=+(im.dataset.st||0);if(st===0){im.dataset.st=1;p.url=p.url.replace("/max1024x768/","/max500/");im.src=p.url}else if(st===1){im.dataset.st=2;p.url=p.url.replace("/max500/","/square200/");im.src=p.url}else if(st===2&&i>0){im.dataset.st=3;p.url=PHOTOS[i-1].url;im.src=p.url}}));
-{const hi=$("#heroimg");if(hi){if(PHOTOS[0]&&PHOTOS[0].url){hi.src=PHOTOS[0].url;hi.alt=PHOTOS[0].t}else hi.remove()}}
+}
+const hi=$("#heroimg"),p=PHOTOS[0];hi.hidden=!p;if(p){hi.src=p.url;hi.alt=p.t}else hi.removeAttribute("src")}
+renderGallery();
 let cur=0;const lb=$("#lb"),lbp=$("#lbp");
 function show(i){cur=(i+PHOTOS.length)%PHOTOS.length;const p=PHOTOS[cur];lbp.style.background="";lbp.innerHTML="";if(p.url){const im=new Image();im.alt=p.t;im.decoding="async";im.onerror=()=>{im.onerror=null;im.src=p.url};im.src=hiRes(p.url);lbp.appendChild(im)}else{lbp.style.background="linear-gradient(135deg,#d5e0de,#b3c7c4)";lbp.style.padding="40px";lbp.textContent=p.t}}
 $("#gal").onclick=e=>{const b=e.target.closest("button[data-i]");if(b){show(+b.dataset.i);lb.classList.add("on");$("#cl").focus()}};
@@ -325,7 +344,7 @@ function build(){
  let h="";
  for(let m=5;m<=10;m++){
   const n=new Date(YEAR,m,0).getDate(),off=(new Date(YEAR,m-1,1).getDay()+6)%7;
-  h+=`<div class="mo"><h3>${MN[m]}<small>$${PRICES[m]}/βράδυ</small></h3><div class="dg">`+["Δ","Τ","Τ","Π","Π","Σ","Κ"].map(x=>`<i>${x}</i>`).join("")+"<span></span>".repeat(off);
+  h+=`<div class="mo"><h3>${MN[m]}<small>€${PRICES[m]}/βράδυ</small></h3><div class="dg">`+["Δ","Τ","Τ","Π","Π","Σ","Κ"].map(x=>`<i>${x}</i>`).join("")+"<span></span>".repeat(off);
   for(let d=1;d<=n;d++){const s=iso(YEAR,m,d);let c=s===a||s===b?"sel":(a&&b&&s>a&&s<b?"rng":"");h+=`<button type="button" data-d="${s}" class="${c}" ${(isBooked(s)&&!(a&&!b&&s>a&&free(a,s)))||s>"2027-10-30"?"disabled":""}>${d}</button>`}
   h+="</div></div>";
  }
@@ -343,7 +362,7 @@ function summary(){
  const el=$("#sum");
  if(!a||!b){el.innerHTML=a?"Άφιξη: <b>"+fmt(a)+"</b>. Τώρα επίλεξε ημέρα αναχώρησης.":"Επίλεξε ημερομηνίες για να δεις το σύνολο.";return}
  const {t,n}=nightsPrice(),disc=t*DISCOUNT;
- el.innerHTML=`<div class="row"><span>Άφιξη</span><b>${fmt(a)}</b></div><div class="row"><span>Αναχώρηση</span><b>${fmt(b)}</b></div><div class="row"><span>Διανυκτερεύσεις</span><b>${n}</b></div><div class="row" style="font-size:.78rem;color:var(--muted);margin-top:8px"><span>Τιμή χωρίς έκπτωση</span><span>$${t}</span></div><div class="row tot"><span>Με έκπτωση 10% (άμεση κράτηση)</span><b>$${(t-disc).toFixed(0)}</b></div><p class="legend" style="margin:8px 0 14px">Στην τιμή συμπεριλαμβάνονται ο δημοτικός φόρος και το περιβαλλοντικό τέλος.</p><button class="btn" id="go" type="button">Στείλε αίτημα κράτησης</button> <button class="btn ghost" id="clr" type="button">Καθαρισμός</button>`;
+ el.innerHTML=`<div class="row"><span>Άφιξη</span><b>${fmt(a)}</b></div><div class="row"><span>Αναχώρηση</span><b>${fmt(b)}</b></div><div class="row"><span>Διανυκτερεύσεις</span><b>${n}</b></div><div class="row" style="font-size:.78rem;color:var(--muted);margin-top:8px"><span>Τιμή χωρίς έκπτωση</span><span>€${t}</span></div><div class="row tot"><span>Με έκπτωση 10% (άμεση κράτηση)</span><b>€${(t-disc).toFixed(0)}</b></div><p class="legend" style="margin:8px 0 14px">Στην τιμή συμπεριλαμβάνονται ο δημοτικός φόρος και το περιβαλλοντικό τέλος.</p><button class="btn" id="go" type="button">Στείλε αίτημα κράτησης</button> <button class="btn ghost" id="clr" type="button">Καθαρισμός</button>`;
  $("#go").onclick=()=>{$("#ci").value=a;$("#co").value=b;$("#contact").scrollIntoView()};$("#clr").onclick=()=>{a=b=null;build()};
 }
 /* Ημερολόγιο: επιλογή μέρων (1–15), άφιξη = πρώτη μέρα, αναχώρηση = τελευταία */
@@ -354,7 +373,7 @@ function build(){
  let h="";
  for(let m=5;m<=10;m++){
   const n=new Date(YEAR,m,0).getDate(),off=(new Date(YEAR,m-1,1).getDay()+6)%7;
-  h+=`<div class="mo"><h3>${MN[m]}<small>$${PRICES[m]}/βράδυ</small></h3><div class="dg">`+["Δ","Τ","Τ","Π","Π","Σ","Κ"].map(x=>`<i>${x}</i>`).join("")+"<span></span>".repeat(off);
+  h+=`<div class="mo"><h3>${MN[m]}<small>€${PRICES[m]}/βράδυ</small></h3><div class="dg">`+["Δ","Τ","Τ","Π","Π","Σ","Κ"].map(x=>`<i>${x}</i>`).join("")+"<span></span>".repeat(off);
   for(let d=1;d<=n;d++){const s=iso(YEAR,m,d);let c="";if(a&&(s===a||s===b))c="sel";else if(a&&b&&s>a&&s<b)c="rng";h+=`<button type="button" data-d="${s}" class="${c}" ${(isBooked(s)&&!canDep(s))||s>LAST?"disabled":""}>${d}</button>`}
   h+="</div></div>";
  }
@@ -380,9 +399,9 @@ function summary(){
  if(!a||!b){el.innerHTML=(a?"Άφιξη: <b>"+fmt(a)+"</b>. Παρακαλώ επιλέξτε ημέρα αναχώρησης.":"Επίλεξε ημέρα άφιξης και ημέρα αναχώρησης.")+(MSG?`<div class="legend" style="margin:8px 0 0">${MSG}</div>`:"");EST="";return}
  const L=dlist(a,b).slice(0,-1),n=L.length,cnt={};L.forEach(s=>{const m=+s.slice(5,7);cnt[m]=(cnt[m]||0)+1});
  const t=L.reduce((x,s)=>x+PRICES[+s.slice(5,7)],0),tax=n*TAX_PER_DAY,ret=isRet(),d10=t*DISCOUNT,d5=ret&&n>=RETURN_MIN_NIGHTS?t*0.05:0,tot=t+tax-d10-d5;
- const lines=Object.keys(cnt).map(m=>`<div class="row"><span>${cnt[m]} ${cnt[m]==1?"βράδυ":"βράδια"} × $${PRICES[m]}</span><span>$${cnt[m]*PRICES[m]}</span></div>`).join("");
- EST="$"+tot.toFixed(0)+" ("+n+" βράδια)";
- el.innerHTML=`<div class="row"><span>Άφιξη</span><b>${fmt(a)}</b></div><div class="row"><span>Αναχώρηση</span><b>${fmt(b)}</b></div><div class="row"><span>Διανυκτερεύσεις</span><b>${n} ${n==1?"βράδυ":"βράδια"}</b></div><div class="row tot"><span>Σύνολο</span><b>$${tot.toFixed(0)}</b></div><button class="btn ghost" id="an" type="button" aria-expanded="false" style="padding:6px 16px;font-size:.88rem">Ανάλυση ▾</button><div id="bd" hidden style="margin:10px 0;border-top:1px solid var(--line);padding-top:8px">${lines}<div class="row"><span>+ Λοιποί φόροι</span><span>${tax?"$"+tax:"συμπεριλαμβάνονται"}</span></div><div class="row"><span>− Έκπτωση ${DISCOUNT*100}% (άμεση κράτηση)</span><span>$${d10.toFixed(0)}</span></div>${d5?`<div class="row"><span>− Έκπτωση παλιού πελάτη 5%</span><span>$${d5.toFixed(0)}</span></div>`:""}<div class="row" style="font-size:1.2rem;font-weight:800;border-top:1px solid var(--line);margin-top:6px;padding-top:8px"><span>Συνολικό ποσό</span><span>$${tot.toFixed(0)}</span></div></div>${ret?`<p class="legend" style="margin:8px 0">Καλωσήρθατε! Σας ευχαριστούμε που μας ξαναπροτιμάτε. ${n>=RETURN_MIN_NIGHTS?"Έχετε επιπλέον έκπτωση 5% για τη διαμονή σας.":"Για διαμονή 3 βραδιών και άνω έχετε επιπλέον έκπτωση 5%."}</p>`:""}<p class="legend" style="margin:8px 0 14px">Οι τιμές περιλαμβάνουν δημοτικό φόρο και περιβαλλοντικό τέλος.</p><button class="btn" id="go" type="button">Στείλε αίτημα κράτησης</button> <button class="btn ghost" id="clr" type="button">Καθαρισμός</button>`;
+ const lines=Object.keys(cnt).map(m=>`<div class="row"><span>${cnt[m]} ${cnt[m]==1?"βράδυ":"βράδια"} × €${PRICES[m]}</span><span>€${cnt[m]*PRICES[m]}</span></div>`).join("");
+ EST="€"+tot.toFixed(0)+" ("+n+" βράδια)";
+ el.innerHTML=`<div class="row"><span>Άφιξη</span><b>${fmt(a)}</b></div><div class="row"><span>Αναχώρηση</span><b>${fmt(b)}</b></div><div class="row"><span>Διανυκτερεύσεις</span><b>${n} ${n==1?"βράδυ":"βράδια"}</b></div><div class="row tot"><span>Σύνολο</span><b>€${tot.toFixed(0)}</b></div><button class="btn ghost" id="an" type="button" aria-expanded="false" style="padding:6px 16px;font-size:.88rem">Ανάλυση ▾</button><div id="bd" hidden style="margin:10px 0;border-top:1px solid var(--line);padding-top:8px">${lines}<div class="row"><span>+ Λοιποί φόροι</span><span>${tax?"$"+tax:"συμπεριλαμβάνονται"}</span></div><div class="row"><span>− Έκπτωση ${DISCOUNT*100}% (άμεση κράτηση)</span><span>€${d10.toFixed(0)}</span></div>${d5?`<div class="row"><span>− Έκπτωση παλιού πελάτη 5%</span><span>€${d5.toFixed(0)}</span></div>`:""}<div class="row" style="font-size:1.2rem;font-weight:800;border-top:1px solid var(--line);margin-top:6px;padding-top:8px"><span>Συνολικό ποσό</span><span>€${tot.toFixed(0)}</span></div></div>${ret?`<p class="legend" style="margin:8px 0">Καλωσήρθατε! Σας ευχαριστούμε που μας ξαναπροτιμάτε. ${n>=RETURN_MIN_NIGHTS?"Έχετε επιπλέον έκπτωση 5% για τη διαμονή σας.":"Για διαμονή 3 βραδιών και άνω έχετε επιπλέον έκπτωση 5%."}</p>`:""}<p class="legend" style="margin:8px 0 14px">Οι τιμές περιλαμβάνουν δημοτικό φόρο και περιβαλλοντικό τέλος.</p><button class="btn" id="go" type="button">Στείλε αίτημα κράτησης</button> <button class="btn ghost" id="clr" type="button">Καθαρισμός</button>`;
  $("#go").onclick=()=>{$("#ci").value=a;$("#co").value=b;$("#contact").scrollIntoView()};$("#clr").onclick=()=>{a=b=null;MSG="";build();fillDates()};$("#an").onclick=e=>{const o=$("#bd").hidden;$("#bd").hidden=!o;e.target.setAttribute("aria-expanded",o);e.target.textContent=o?"Ανάλυση ▴":"Ανάλυση ▾"};
 }
 $("#rc").oninput=()=>{RET_OK=false;$("#rcs").textContent="";rcMsg();summary()};$("#rcb").onclick=checkRet;$("#rc").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();checkRet()}});$("#cal").style.setProperty("--cols",Math.ceil(Object.keys(PRICES).length/2));$("#f").email.oninput=summary;
@@ -402,21 +421,21 @@ document.addEventListener("pointerup",()=>{if(!drag)return;const d=drag;drag=nul
 document.addEventListener("pointercancel",()=>{drag=null});
 build();
 /* Φόρμα */
-function code(){const d=new Date(),p=n=>String(n).padStart(2,"0");return HOUSE.replace(/[^A-Za-zΑ-Ωα-ω]/g,"").slice(0,4).toUpperCase()+"-"+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+"-"+Math.floor(1000+Math.random()*9000)}
+function code(){const d=new Date(),p=n=>String(n).padStart(2,"0");return (MAX===3?"GH2":"GH1")+"-"+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+"-"+Math.floor(1000+Math.random()*9000)}
 $("#f").onsubmit=async e=>{
  e.preventDefault();const f=e.target,m=$("#msg");m.className="";
  if(f._gotcha.value)return;
  if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)||!f.checkin.value||!f.checkout.value||f.checkout.value<=f.checkin.value||f.checkin.value<"2027-05-01"||f.checkout.value>"2027-10-30"){m.className="err";m.textContent="Συμπλήρωσε όνομα, έγκυρο email και σωστές ημερομηνίες (01/05/2027 – 30/10/2027).";return}
- const ages=[...document.querySelectorAll("#ka select")].map(s=>s.value).join(", ")||"-",ref=code(),data=Object.fromEntries(new FormData(f));delete data._gotcha;data.reference=ref;for(const k in data)if(typeof data[k]==="string")data[k]=String(data[k]).replace(/[\u0000-\u0008\u000B-\u001F\u007F<>]/g," ").trim().slice(0,k==="message"?1000:120);
+ const ages=[...document.querySelectorAll("#ka select")].map(s=>s.value).join(", ")||"-",ref=code(),data=Object.fromEntries(new FormData(f));delete data._gotcha;data.reference=ref;data.property=HOUSE;for(const k in data)if(typeof data[k]==="string")data[k]=String(data[k]).replace(/[\u0000-\u0008\u000B-\u001F\u007F<>]/g," ").trim().slice(0,k==="message"?1000:120);
  if(data.phone&&!/^[0-9+()\- ]{6,25}$/.test(data.phone)){m.className="err";m.textContent="Το τηλέφωνο δεν είναι έγκυρο.";return}
  if(Date.now()-OPENED<3000)return;
  if(Date.now()-LASTSEND<30000){m.className="err";m.textContent="Παρακαλώ περίμενε λίγα δευτερόλεπτα πριν ξαναστείλεις.";return}
- data.botcheck="";data._replyto=data.email;data.returning=isRet()?"ΝΑΙ":"όχι";data.estimate=EST;data._subject="Νέο αίτημα κράτησης "+ref;
+ data.botcheck="";data._replyto=data.email;data.returning=isRet()?"ΝΑΙ":"όχι";data.estimate=EST;data._subject=HOUSE+": νέο αίτημα κράτησης "+ref;
  try{
   if(FORM_ENDPOINT){if(WEB3_KEY){data.access_key=WEB3_KEY;data.subject=data._subject;data.from_name=data.name}const r=await fetch(WEB3_KEY?"https://api.web3forms.com/submit":FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});const j=await r.json();if(!r.ok||!(j.success===true||j.success==="true"))throw 0}
-  else{const body=`Κωδικός: ${ref}\nΌνομα: ${data.name}\nEmail: ${data.email}\nΤηλ: ${data.phone}\nΆφιξη: ${data.checkin}\nΑναχώρηση: ${data.checkout}\nΕθνικότητα: ${data.nationality}\nΓλώσσα: ${data.language}\nΕνήλικες: ${data.adults}\nΠαιδιά: ${data.children}\nΗλικίες παιδιών: ${ages}\n\n${data.message}`;location.href=`mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(body)}`}
+  else{const body=`Κατάλυμα: ${data.property}\nΚωδικός: ${ref}\nΌνομα: ${data.name}\nEmail: ${data.email}\nΤηλ: ${data.phone}\nΆφιξη: ${data.checkin}\nΑναχώρηση: ${data.checkout}\nΕθνικότητα: ${data.nationality}\nΓλώσσα: ${data.language}\nΕνήλικες: ${data.adults}\nΠαιδιά: ${data.children}\nΗλικίες παιδιών: ${ages}\n\n${data.message}`;location.href=`mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(body)}`}
   LASTSEND=Date.now();m.className="ok";m.textContent=`Ευχαριστούμε! Το αίτημά σου καταχωρήθηκε. Κωδικός αναφοράς: ${ref}. Θα σου απαντήσουμε σύντομα στο email σου.`;f.reset();initG();
- }catch(_){const t=`Κωδικός: ${ref}\nΌνομα: ${data.name}\nEmail: ${data.email}\nΤηλ: ${data.phone}\nΆφιξη: ${data.checkin}\nΑναχώρηση: ${data.checkout}\nΕνήλικες: ${data.adults}, Παιδιά: ${data.children} (${ages})\nΕθνικότητα: ${data.nationality}\nΓλώσσα: ${data.language}\n${data.message}`;m.className="err";m.innerHTML=`Η αυτόματη αποστολή δεν ολοκληρώθηκε. Στείλε το αίτημα με ένα κλικ: <a href="mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(t)}">Email</a> · <a href="https://wa.me/${PHONE}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">WhatsApp</a>`}
+ }catch(_){const t=`Κατάλυμα: ${data.property}\nΚωδικός: ${ref}\nΌνομα: ${data.name}\nEmail: ${data.email}\nΤηλ: ${data.phone}\nΆφιξη: ${data.checkin}\nΑναχώρηση: ${data.checkout}\nΕνήλικες: ${data.adults}, Παιδιά: ${data.children} (${ages})\nΕθνικότητα: ${data.nationality}\nΓλώσσα: ${data.language}\n${data.message}`;m.className="err";m.innerHTML=`Η αυτόματη αποστολή δεν ολοκληρώθηκε. Στείλε το αίτημα με ένα κλικ: <a href="mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(t)}">Email</a> · <a href="https://wa.me/${PHONE}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">WhatsApp</a>`}
 };
 
 // Google Places rating: απαιτούνται Google Maps JavaScript API key και Place ID.
@@ -445,6 +464,38 @@ function loadGoogleRating(){
   script.async=true;script.defer=true;document.head.appendChild(script);
 }
 loadGoogleRating();
+
+/* ===== ΤΑ ΔΥΟ ΚΑΤΑΛΥΜΑΤΑ ===== */
+const HOUSES={
+ 1:{name:"Gianns Home",max:4,prices:PRICES,booked:BOOKED,photos:PHOTOS,
+    facts:["Έως 4 άτομα","Θέα βουνό","30' από το κέντρο"]},
+ 2:{name:"Gianns Home 2",max:3,
+    prices:{5:60,6:75,7:100,8:110,9:80,10:60}, // € ανά βράδυ, Μάιος–Οκτώβριος
+    booked:[], // κλεισμένες ημέρες, π.χ. [["2027-07-01","2027-07-07"]]
+    photos:[], // π.χ. [{url:"https://...",t:"Σαλόνι"}]
+    facts:["28 τ.μ.","Έως 3 άτομα","1 διπλό κρεβάτι","1 καναπές-κρεβάτι","Θέα βουνό","30' από το κέντρο"]}
+};
+const menu=$("#hmenu"),hbtn=$("#hbtn");
+const openMenu=o=>{menu.hidden=!o;hbtn.setAttribute("aria-expanded",o)};
+function setHouse(n){
+ const h=HOUSES[n];
+ HOUSE=h.name;MAX=h.max;PRICES=h.prices;BOOKED=h.booked;PHOTOS=h.photos;
+ a=b=null;MSG="";EST="";
+ document.title=HOUSE+" – Διακοπές με θέα το βουνό κοντά στη θάλασσα";
+ document.querySelectorAll("#hn,#h1,#fn").forEach(e=>e.textContent=HOUSE);
+ $("#facts").innerHTML=h.facts.map(x=>`<span>${x}</span>`).join("");
+ $("#maxp").textContent=MAX;
+ $("#msg").className="";
+ menu.querySelectorAll("button").forEach(x=>x.setAttribute("aria-current",x.dataset.h==n));
+ initG();renderGallery();build();fillDates();
+}
+hbtn.onclick=()=>openMenu(menu.hidden);
+menu.onclick=e=>{const n=e.target.dataset.h;if(!n)return;openMenu(false);setHouse(n);
+ try{history.replaceState(null,"",n==2?"?house=2":location.pathname)}catch(_){}
+ scrollTo({top:0,behavior:"smooth"})};
+document.addEventListener("click",e=>{if(!e.target.closest(".hsw"))openMenu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")openMenu(false)});
+setHouse(new URLSearchParams(location.search).get("house")==="2"?2:1);
 </script>
 </body>
 </html>
